@@ -1,9 +1,8 @@
 import React, { useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, Bookmark, ChevronDown, CloudSun, LayoutGrid, LogIn, Menu, Sprout, Store, TrendingUp, UserRound, Wheat, X } from "lucide-react";
-import { useAccount } from "../auth";
+import { ArrowRight, Bookmark, ChevronDown, CloudSun, LayoutGrid, Menu, Sprout, Store, TrendingUp, UserRound, Wheat, X } from "lucide-react";
 import LanguageSelect from "../components/LanguageSelect";
 import { useLanguage } from "../i18n";
-import { homeUrl, loginUrl, profileUrl, savedPlansUrl, signupUrl, toolUrl, weatherUrl } from "./paths";
+import { homeUrl, profileUrl, savedPlansUrl, toolUrl, weatherUrl } from "./paths";
 
 const tools = [
   ["crop-suitability", "Crop suitability", Sprout],
@@ -14,7 +13,6 @@ const tools = [
 
 export default function SiteHeader({ currentTool, currentPage }) {
   const { t } = useLanguage();
-  const account = useAccount();
   const accountPage = currentPage === "login" || currentPage === "signup";
   const header = useRef(null);
   const nav = useRef(null);
@@ -99,11 +97,7 @@ export default function SiteHeader({ currentTool, currentPage }) {
         )}
         <div className="farm-nav-actions">
           <LanguageSelect onOpen={closeNavigation} />
-          {accountPage ? (
-            <a className="farm-home-link" href={homeUrl} aria-label={t("Back to home")}>
-              <ArrowLeft size={17} aria-hidden="true" /><span>{t("Back to home")}</span>
-            </a>
-          ) : (
+          {!accountPage && (
             <>
               <div className="farm-account" onBlur={event => {
                 if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) {
@@ -127,10 +121,6 @@ export default function SiteHeader({ currentTool, currentPage }) {
                   <a href={savedPlansUrl} aria-current={currentPage === "saved-plans" ? "page" : undefined} onClick={closeNavigation}>
                     <Bookmark size={17} aria-hidden="true" />{t("Saved plans")}
                   </a>
-                  {!account && <>
-                    <a className="farm-account-signin" href={loginUrl} onClick={closeNavigation}><LogIn size={17} aria-hidden="true" />{t("Sign in")}</a>
-                    <a href={signupUrl} onClick={closeNavigation}>{t("Create an account")}</a>
-                  </>}
                 </div>
               </div>
               <button

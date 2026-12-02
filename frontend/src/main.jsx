@@ -1,9 +1,9 @@
-import React from "react";
+import React, { useEffect } from "react";
 import ReactDOM from "react-dom/client";
 import "./language.css";
-import { AuthProvider } from "./auth";
+import { AuthProvider, useAccount } from "./auth";
 import { LanguageProvider } from "./i18n";
-import { homeUrl, savedPlansUrl, weatherUrl } from "./kit/paths";
+import { accountEntryUrl, homeUrl, loginUrl, savedPlansUrl, weatherUrl } from "./kit/paths";
 
 let currentPath = window.location.pathname.slice(homeUrl.length).replace(/^\/|\/$/g, "");
 if (currentPath === "dashboard") {
@@ -13,6 +13,18 @@ if (currentPath === "dashboard") {
 }
 const tool = /^tools\/([^/]+)(?:\/results)?$/.exec(currentPath)?.[1];
 const root = ReactDOM.createRoot(document.getElementById("root"));
+const accountPage = currentPath === "login" || currentPath === "signup";
+
+function RequireAccount({ children }) {
+  const account = useAccount();
+  useEffect(() => {
+    if (account) return;
+    const { pathname, search, hash } = window.location;
+    const destination = pathname === homeUrl && !search && !hash ? "" : pathname + search + hash;
+    window.location.replace(accountEntryUrl(loginUrl, destination));
+  }, [account]);
+  return account ? children : null;
+}
 
 async function mount() {
   let page;
@@ -36,7 +48,13 @@ async function mount() {
     const [{ default: Landing }] = await Promise.all([import("./kit/Landing"), import("./kit/style.css")]);
     page = <Landing />;
   }
-  root.render(<React.StrictMode><LanguageProvider><AuthProvider>{page}</AuthProvider></LanguageProvider></React.StrictMode>);
+  root.render(
+    <React.StrictMode>
+      <LanguageProvider>
+        <AuthProvider>{accountPage ? page : <RequireAccount>{page}</RequireAccount>}</AuthProvider>
+      </LanguageProvider>
+    </React.StrictMode>,
+  );
 }
 
 mount();

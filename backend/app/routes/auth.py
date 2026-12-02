@@ -9,7 +9,8 @@ from app.services import accounts
 
 router = APIRouter(prefix="/auth")
 COOKIE = "agrioptima_session"
-COOKIE_PATH = "/api/auth"
+COOKIE_PATH = "/api"
+LEGACY_COOKIE_PATH = "/api/auth"
 LOOPBACK = {"localhost", "127.0.0.1", "::1"}
 NO_STORE = {"Cache-Control": "no-store"}
 
@@ -65,13 +66,25 @@ def secure_cookie(request: Request) -> bool:
     return request.url.scheme == "https" or request.url.hostname not in LOOPBACK
 
 
-def start_session(request: Request, response: Response, account: dict) -> dict:
-    token = accounts.issue_session(account["id"], request.cookies.get(COOKIE))
-    response.headers.update(NO_STORE)
+def set_session_cookie(request: Request, response: Response, token: str) -> None:
+    response.delete_cookie(COOKIE, path=LEGACY_COOKIE_PATH, httponly=True, secure=secure_cookie(request), samesite="lax")
     response.set_cookie(
         COOKIE, token, max_age=accounts.SESSION_SECONDS, path=COOKIE_PATH,
         httponly=True, secure=secure_cookie(request), samesite="lax",
     )
+
+
+def start_session(request: Request, response: Response, account: dict) -> dict:
+    token = accounts.issue_session(account["id"], request.cookies.get(COOKIE))
+    response.headers.update(NO_STORE)
+    set_session_cookie(request, response, token)
+    return account
+
+
+def require_account(request: Request) -> dict:
+    account = accounts.session_account(request.cookies.get(COOKIE))
+    if account is None:
+        raise HTTPException(401, "Sign in to use AgriOptima.", headers=NO_STORE)
     return account
 
 
@@ -100,11 +113,9 @@ def login(credentials: Credentials, request: Request, response: Response):
 
 
 @router.get("/me", response_model=Account)
-def me(request: Request, response: Response):
-    account = accounts.session_account(request.cookies.get(COOKIE))
-    if account is None:
-        raise HTTPException(401, "Sign in to view your account.", headers=NO_STORE)
+def me(request: Request, response: Response, account: dict = Depends(require_account)):
     response.headers.update(NO_STORE)
+    set_session_cookie(request, response, request.cookies[COOKIE])
     return account
 
 
@@ -113,4 +124,5 @@ def logout(request: Request, response: Response):
     accounts.revoke_session(request.cookies.get(COOKIE))
     response.headers.update(NO_STORE)
     response.delete_cookie(COOKIE, path=COOKIE_PATH, httponly=True, secure=secure_cookie(request), samesite="lax")
+    response.delete_cookie(COOKIE, path=LEGACY_COOKIE_PATH, httponly=True, secure=secure_cookie(request), samesite="lax")
     return {"signed_out": True}

@@ -5,7 +5,7 @@ import { DISTRICTS } from "../components/FarmProfileSection";
 import { deleteRecentResult, readFarmProfile, readField, readRecentResults, writeFarmProfile } from "../farmStorage";
 import { useLanguage, useLocalizedValidation } from "../i18n";
 import { PageFrame } from "./PageFrame";
-import { loginUrl, profileUrl, publicAsset, resultUrl, savedPlansUrl, signupUrl, toolUrl } from "./paths";
+import { loginUrl, publicAsset, resultUrl, savedPlansUrl, signupUrl, toolUrl } from "./paths";
 import "./profile.css";
 
 const resultTypes = {
@@ -243,7 +243,7 @@ export default function ProfilePage() {
     try {
       await accountRequest("logout", {});
       announceSessionChange();
-      window.location.replace(profileUrl);
+      window.location.replace(loginUrl);
     } catch {
       setSignOutStatus("Could not sign out. Please try again.");
     }

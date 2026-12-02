@@ -1,6 +1,6 @@
 import os
 
-from fastapi import FastAPI
+from fastapi import Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.routes import auth, health, crop, yield_pred, mandi, plan, loss, translation, voice, weather
@@ -30,15 +30,18 @@ app.add_middleware(
 
 # Register routes with /api prefix
 app.include_router(auth.router, prefix="/api", tags=["Accounts"])
-app.include_router(weather.router, prefix="/api", tags=["Weather"])
-app.include_router(translation.router, prefix="/api", tags=["Translation"])
-app.include_router(voice.router, prefix="/api", tags=["Voice entry"])
-app.include_router(loss.router, prefix="/api", tags=["Post-Harvest Loss"])
 app.include_router(health.router, prefix="/api", tags=["System Health"])
-app.include_router(crop.router, prefix="/api", tags=["Crop Suitability"])
-app.include_router(yield_pred.router, prefix="/api", tags=["Crop Yield"])
-app.include_router(mandi.router, prefix="/api", tags=["Mandi Analysis"])
-app.include_router(plan.router, prefix="/api", tags=["Agricultural Planning"])
+for feature, tag in (
+    (weather, "Weather"),
+    (translation, "Translation"),
+    (voice, "Voice entry"),
+    (loss, "Post-Harvest Loss"),
+    (crop, "Crop Suitability"),
+    (yield_pred, "Crop Yield"),
+    (mandi, "Mandi Analysis"),
+    (plan, "Agricultural Planning"),
+):
+    app.include_router(feature.router, prefix="/api", tags=[tag], dependencies=[Depends(auth.require_account)])
 
 if __name__ == "__main__":
     import uvicorn

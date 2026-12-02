@@ -2,6 +2,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app.main import app
+from app.routes.auth import require_account
 from app.services import translation
 
 
@@ -52,6 +53,7 @@ def test_api_returns_original_if_model_unavailable(monkeypatch):
         raise RuntimeError("Internal model error")
 
     monkeypatch.setattr(translation, "run_model", unavailable)
+    monkeypatch.setitem(app.dependency_overrides, require_account, lambda: {"id": "test-account"})
     response = TestClient(app).post("/api/translate", json={"text": "Check the soil.", "target": "hi"})
     assert response.status_code == 200
     assert response.json() == {"text": "Check the soil.", "source": "en", "fallback": True}

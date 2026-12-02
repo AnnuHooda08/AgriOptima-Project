@@ -1,8 +1,14 @@
 import pytest
 from fastapi.testclient import TestClient
 from app.main import app
+from app.routes.auth import require_account
 
 client = TestClient(app)
+
+
+@pytest.fixture(autouse=True)
+def signed_in(monkeypatch):
+    monkeypatch.setitem(app.dependency_overrides, require_account, lambda: {"id": "test-account"})
 
 
 def test_api_health_endpoint():

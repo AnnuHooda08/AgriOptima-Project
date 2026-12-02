@@ -3,7 +3,7 @@ import { ArrowRight, Eye, EyeOff, LoaderCircle } from "lucide-react";
 import { accountRequest, announceSessionChange, useAccount } from "../auth";
 import { useLanguage, useLocalizedValidation } from "../i18n";
 import { PageFrame } from "./PageFrame";
-import { asset, loginUrl, profileUrl, signupUrl } from "./paths";
+import { accountDestination, accountEntryUrl, asset, homeUrl, loginUrl, signupUrl } from "./paths";
 import "./account.css";
 
 export default function AccountPage({ signup }) {
@@ -15,10 +15,12 @@ export default function AccountPage({ signup }) {
   const [visible, setVisible] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const destination = accountDestination();
+  const next = destination === homeUrl ? "" : destination.slice(window.location.origin.length);
 
   useEffect(() => {
-    if (account) window.location.replace(profileUrl);
-  }, [account]);
+    if (account) window.location.replace(destination);
+  }, [account, destination]);
 
   async function submit(event) {
     event.preventDefault();
@@ -42,7 +44,7 @@ export default function AccountPage({ signup }) {
       }
       await accountRequest(signup ? "signup" : "login", { email: email.trim(), password, ...profile });
       announceSessionChange();
-      window.location.replace(profileUrl);
+      window.location.replace(destination);
     } catch (failure) {
       setError(failure instanceof TypeError || failure.name === "TimeoutError" || failure instanceof SyntaxError
         ? "Could not connect to the service. Please try again."
@@ -61,8 +63,8 @@ export default function AccountPage({ signup }) {
         </figure>
         <section className="tool-application account-panel" aria-labelledby="account-title">
           <nav className="account-modes" aria-label={t("Account")}>
-            <a href={loginUrl} aria-current={!signup ? "page" : undefined}>{t("Sign in")}</a>
-            <a href={signupUrl} aria-current={signup ? "page" : undefined}>{t("Sign up")}</a>
+            <a href={accountEntryUrl(loginUrl, next)} aria-current={!signup ? "page" : undefined}>{t("Sign in")}</a>
+            <a href={accountEntryUrl(signupUrl, next)} aria-current={signup ? "page" : undefined}>{t("Create an account")}</a>
           </nav>
           <header className="account-heading">
             <h1 id="account-title">{t(title)}</h1>
