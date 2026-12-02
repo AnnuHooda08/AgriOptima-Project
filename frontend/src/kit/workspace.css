@@ -1,0 +1,436 @@
+.workspace-page {
+  --tool-accent: #315641;
+  --tool-tint: #eaf0e5;
+  background: var(--cream);
+}
+.theme-yield { --tool-tint: #eef0e0; }
+.theme-mandi { --tool-tint: #f2ecde; }
+.theme-loss { --tool-tint: #f1ebe2; }
+
+.workspace-page main {
+  max-width: 1280px;
+  margin: auto;
+  padding: clamp(88px, 10vw, 110px) clamp(16px, 4vw, 42px) clamp(40px, 6vw, 76px);
+  min-height: 76vh;
+}
+.workspace-page .section { padding: 0; }
+.workspace-hero.section {
+  display: grid;
+  grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+  align-items: stretch;
+  min-height: 308px;
+  margin-bottom: clamp(22px, 3.5vw, 38px);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  overflow: hidden;
+  background: var(--tool-tint);
+}
+.workspace-hero-copy {
+  align-self: center;
+  padding: clamp(24px, 4vw, 50px);
+}
+.workspace-hero-icon {
+  display: inline-grid;
+  width: 46px;
+  height: 46px;
+  align-items: center;
+  justify-items: center;
+  margin-bottom: 16px;
+  border-radius: 12px;
+  color: var(--tool-accent);
+  background: #ffffffa6;
+}
+.workspace-page h1 {
+  margin: 0 0 12px;
+  font-size: clamp(32px, 4.5vw, 58px);
+  line-height: 1.11;
+  font-weight: 650;
+  letter-spacing: -.045em;
+  overflow-wrap: anywhere;
+}
+html:is(:lang(hi), :lang(pa)) .workspace-page h1 { letter-spacing: normal; line-height: 1.25; }
+.workspace-photo { position: relative; margin: 0; min-height: 308px; }
+.workspace-hero img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.workspace-photo figcaption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 14px 16px 9px;
+  color: white;
+  background: linear-gradient(transparent, #102016de);
+  font-size: .72rem;
+  text-align: end;
+  overflow-wrap: anywhere;
+}
+.workspace-photo figcaption a { text-decoration: underline; text-underline-offset: 2px; }
+.workspace-description, .utility-page > p {
+  margin: 0;
+  max-width: 62ch;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.estimate-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(245px, 314px);
+  align-items: start;
+  gap: clamp(16px, 2.4vw, 28px);
+}
+.estimate-aside { display: grid; gap: 16px; min-width: 0; }
+.estimate-layout-short { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.workspace-page .tool-application {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: clamp(15px, 3vw, 30px);
+  min-width: 0;
+}
+.estimate-heading {
+  margin: 0 0 8px;
+  font-size: clamp(24px, 3vw, 32px);
+  line-height: 1.2;
+  letter-spacing: -.025em;
+}
+.workspace-instructions {
+  margin: 0 0 18px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.workspace-page .tool-application > .card {
+  padding: 0;
+  border: 0;
+  margin: 0;
+  background: transparent;
+}
+.workspace-page .tool-application .btn-primary,
+.workspace-action { background: var(--tool-accent); color: white; }
+.workspace-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 9px;
+  padding: 10px 14px;
+  font-weight: 650;
+}
+.workspace-action:hover { filter: brightness(.88); }
+.workspace-page :is(input, select):focus-visible { outline: 2px solid var(--tool-accent); outline-offset: 2px; }
+.workspace-result h1 { margin-bottom: 24px; }
+.workspace-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding: 7px 0;
+  border: 0;
+  background: none;
+  color: var(--tool-accent);
+  font-weight: 650;
+}
+.workspace-back:hover { text-decoration: underline; }
+.workspace-reading {
+  background: var(--tool-tint);
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+.workspace-result > .workspace-reading { margin-top: 22px; }
+.workspace-reading h2, .saved-estimates h2, .utility-empty h2 {
+  font-size: clamp(18px, 2vw, 23px);
+  font-weight: 650;
+  letter-spacing: -.02em;
+  line-height: 1.27;
+  margin: 0;
+}
+.workspace-reading h2 { display: flex; gap: 8px; align-items: flex-start; }
+.workspace-reading h2 svg { flex: none; margin-top: 2px; }
+.workspace-reading p { line-height: 1.65; margin: 10px 0 0; color: var(--muted); }
+.workspace-reading a, .field-weather a, .mobile-weather-shortcut {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--tool-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 650;
+}
+.workspace-reading a { margin-top: 12px; }
+.workspace-save, .saved-estimate-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+.workspace-save {
+  padding-top: 15px;
+  margin-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.workspace-save a { text-decoration: underline; text-underline-offset: 3px; }
+.utility-page > p { margin-bottom: 22px; }
+.utility-filters { max-width: 620px; margin-bottom: 16px; }
+.saved-estimates { padding: 0; margin: 0; list-style: none; }
+.saved-estimates > li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-block: 15px;
+}
+.saved-estimates > li + li { border-top: 1px solid var(--line); }
+.saved-estimates p { margin: 4px 0; }
+.saved-estimates time { font-size: .875rem; color: var(--muted); }
+.utility-empty, .missing-result { background: var(--tool-tint); padding: 22px; border-radius: 12px; }
+.utility-empty h2 { margin: 10px 0 14px; }
+.estimate-fieldset { min-width: 0; padding: 0; margin: 0; border: 0; }
+.estimate-submit { margin-top: 14px; }
+html:is(:lang(hi), :lang(pa)) .workspace-page .tool-application { font-family: inherit; }
+.workspace-page .weather-surface { background: #f9fbf6; padding: 21px; }
+.field-weather h2 { margin: 0; font-size: 1.14rem; line-height: 1.35; letter-spacing: -.02em; font-weight: 700; }
+.field-weather-location, .field-weather-note { color: var(--muted); }
+.field-weather-location { margin: 4px 0 14px; }
+.field-weather-current {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 13px 16px;
+  border-radius: 12px;
+  background: #e8f1de;
+  color: #28472c;
+  min-height: 74px;
+}
+.field-weather-current strong { display: block; font-size: 1.7rem; line-height: 1.1; }
+.field-weather-current span { display: block; margin-top: 2px; }
+.field-weather-today { margin: 8px 0 14px; }
+.field-weather-today > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 3px 12px;
+  border-bottom: 1px solid var(--line);
+  padding-block: 7px;
+}
+.field-weather-today dd { margin: 0; font-weight: 650; }
+.field-weather-note { margin: 9px 0 0; font-size: .825rem; line-height: 1.5; }
+.mobile-weather-shortcut { display: none; }
+.workspace-page .tool-application .form-label { min-height: 22px; align-items: baseline; margin-bottom: 6px; }
+.workspace-page .tool-application .form-control { height: 49px; min-height: 49px; }
+.workspace-page .tool-application select.form-control { padding-inline-end: 22px; }
+.workspace-page .tool-application .form-steps button { min-width: 0; min-height: 46px; line-height: 1.3; white-space: normal; }
+.workspace-page .tool-application .form-steps button > span { flex: 0 0 19px; }
+.workspace-page .tool-application .form-footer :is(.btn, span) { font-size: .875rem; }
+.workspace-page .tool-application .field-note { font-size: .875rem; line-height: 1.6; }
+.workspace-page .result-surface :is(.crop-recommendation, .yield-result-intro, .prediction-result-overview) {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  gap: clamp(14px, 3vw, 31px);
+  align-items: center;
+}
+.yield-result-intro, .prediction-result-overview {
+  margin-bottom: 20px;
+  padding: clamp(15px, 3vw, 27px);
+  background: var(--tool-tint);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.yield-result-intro .card-title { margin: 0; font-size: clamp(26px, 4vw, 42px); }
+.yield-result-intro p { margin: 4px 0 0; color: var(--muted); }
+.prediction-result-overview h2 { margin: 0 0 8px; font-weight: 650; font-size: clamp(20px, 2.75vw, 32px); letter-spacing: -.025em; line-height: 1.22; }
+.prediction-result-overview .metric-value { font-size: clamp(32px, 5vw, 62px); line-height: 1.2; margin: 0 0 10px; overflow-wrap: anywhere; }
+.prediction-result-overview .metric-value small { font-size: 1rem; font-weight: 600; display: inline-block; }
+.prediction-result-overview p:last-child { margin: 0; color: var(--muted); }
+.workspace-page .result-surface :is(.crop-recommendation, .yield-result-intro, .prediction-result-overview):not(:has(figure)) { grid-template-columns: minmax(0, 1fr); }
+.workspace-page .result-surface .crop-result-photo { margin: 0; }
+.workspace-page .result-surface .crop-result-photo img { max-height: 340px; }
+.workspace-page .result-surface .crop-result-photo a { text-decoration: underline; text-underline-offset: 2px; }
+@media (max-width: 850px) {
+  .estimate-layout { grid-template-columns: minmax(0, 1fr); }
+  .mobile-weather-shortcut { display: inline-flex; margin-bottom: 12px; }
+  .estimate-aside { grid-template-columns: repeat(auto-fit, minmax(min(100%, 265px), 1fr)); }
+}
+@media (max-width: 620px) {
+  .workspace-hero.section,
+  .workspace-page .result-surface :is(.crop-recommendation, .yield-result-intro, .prediction-result-overview) { grid-template-columns: minmax(0, 1fr); }
+  .workspace-photo { min-height: 174px; }
+  .workspace-hero-copy { padding: 21px; }
+  .workspace-hero-icon { margin-bottom: 12px; width: 40px; height: 40px; }
+  .workspace-page .tool-application .form-steps { gap: 3px; padding: 3px; }
+}
+
+.workspace-history-link { margin-top: 15px; }
+.workspace-history-link a { text-decoration: underline; text-underline-offset: 3px; font-weight: 650; }
+
+/* The estimate controls share one visual rhythm across all four tools. */
+.workspace-page .estimate-form {
+  padding: clamp(17px, 3vw, 32px);
+  border-color: #d7ded1;
+  border-radius: 20px;
+  background: #fffdf8;
+  box-shadow: 0 6px 20px #243d2c09;
+}
+.estimate-form :is(.profile-step-heading, .estimate-heading) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.estimate-form .profile-step-heading {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin: 0 0 19px;
+}
+.estimate-form :is(.profile-step-heading h2, .estimate-heading h2) {
+  margin: 0;
+  font-size: clamp(1.45rem, 2.65vw, 2rem);
+  font-weight: 650;
+  letter-spacing: -.025em;
+  line-height: 1.25;
+  scroll-margin-top: 20px;
+}
+.estimate-form .profile-step-heading h2:focus { outline-offset: 5px; }
+.estimate-step-count {
+  display: block;
+  margin-bottom: 5px;
+  font-size: .82rem;
+  font-weight: 700;
+  color: var(--tool-accent);
+}
+.estimate-heading-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 40px;
+  height: 40px;
+  border-radius: 11px;
+  background: var(--tool-tint);
+  color: var(--tool-accent);
+}
+.estimate-form .form-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  min-height: 0;
+  margin: 0 0 22px;
+  padding: 4px;
+  border-radius: 12px;
+  background: #f0f2e8;
+}
+.estimate-form .form-steps button {
+  justify-content: center;
+  gap: 7px;
+  min-width: 0;
+  min-height: 46px;
+  padding: 6px;
+  border-radius: 9px;
+  font-size: .9rem;
+  font-weight: 600;
+  text-align: center;
+}
+.estimate-form .form-steps button:hover { background: #e5ebde; }
+.estimate-form .form-steps button.current { background: #315641; color: #fffdf4; box-shadow: none; }
+.workspace-page .estimate-form .form-steps button > span {
+  width: 25px;
+  height: 25px;
+  flex: 0 0 25px;
+  border: 0;
+  background: #ffffff8c;
+  color: #315641;
+}
+.estimate-form .form-steps button.current > span { background: #ffffff22; color: white; }
+.estimate-form :is(.profile-step-fields, .estimate-fieldset > .grid-2) { gap: 14px 18px; }
+.estimate-form .form-group { margin-bottom: 0; }
+.estimate-form .form-label { color: var(--ink); }
+.estimate-form .form-control {
+  border-color: #cfd9ca;
+  border-radius: 10px;
+  background-color: #fbfcf7;
+}
+.estimate-form .form-control:disabled { opacity: .75; }
+.estimate-form .field-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-top: 19px;
+  padding: 11px 13px;
+  background: #eef2e8;
+  color: #405445;
+}
+.estimate-form .field-note svg { flex: none; margin-top: 2px; }
+.estimate-form .form-footer, .estimate-form .prediction-form-actions {
+  margin-top: 21px;
+  padding-top: 15px;
+  border-top: 1px solid var(--line);
+}
+.estimate-form .prediction-form-actions { display: flex; justify-content: flex-end; }
+.estimate-form .estimate-submit { margin: 0; }
+.estimate-form .estimate-local-note { display: flex; align-items: center; gap: 6px; color: var(--muted); }
+.prediction-form-error { margin-top: 14px; }
+
+.workspace-page .weather-surface {
+  border-color: #345647;
+  background: #233f33;
+  color: #fffaf0;
+}
+.field-weather-location {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 11px;
+}
+.field-weather-location, .field-weather-note { color: #eef1e3; }
+.field-weather-current {
+  min-height: 0;
+  padding: 9px 0;
+  gap: 11px;
+  background: transparent;
+  color: #fffaf0;
+}
+.field-weather-current > svg { color: #efd3a1; }
+.field-weather-current strong { font-size: clamp(1.65rem, 3.1vw, 2.2rem); }
+.field-weather-today {
+  display: grid;
+  gap: 5px;
+  padding: 7px 10px;
+  background: #ffffff14;
+  border-radius: 10px;
+  margin-block: 7px 12px;
+}
+.field-weather-today > div { border: 0; padding: 2px 0; font-size: .85rem; }
+.field-weather a { color: #f1d9a7; }
+.field-weather-note { margin-top: 7px; color: #edf2e5; }
+.estimate-guide {
+  background: #fffdf8;
+  border-radius: 14px;
+  padding: 13px 16px;
+}
+.estimate-guide summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 650;
+  cursor: pointer;
+  list-style: none;
+  min-height: 27px;
+}
+.estimate-guide summary::-webkit-details-marker { display: none; }
+.estimate-guide summary svg { flex: none; color: var(--tool-accent); }
+.estimate-guide summary svg:last-child { margin-inline-start: auto; }
+.estimate-guide[open] summary svg:last-child { transform: rotate(180deg); }
+.estimate-guide p { font-size: .95rem; }
+.workspace-page > footer {
+  max-width: 1280px;
+  margin-inline: auto;
+  padding: 20px clamp(16px, 4vw, 42px);
+  gap: 10px 22px;
+  background: transparent;
+}
+@media (max-width: 620px) {
+  .estimate-form .form-steps button { font-size: .82rem; gap: 4px; }
+  .workspace-page .estimate-form .form-steps button > span { width: 21px; height: 21px; flex-basis: 21px; }
+  .estimate-form .form-steps button > span svg { width: 13px; }
+  .estimate-form .estimate-submit { width: 100%; }
+}

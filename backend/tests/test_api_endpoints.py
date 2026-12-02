@@ -151,3 +151,14 @@ def test_market_selector_requires_both_states():
     assert len(options)==95
     assert all(states==['Haryana','Punjab'] for states in options.values())
     assert 'Wheat' in options and 'Potato' in options
+
+
+def test_mandi_forecast_targets_month_after_last_observation():
+    import pandas as pd
+    from app.services.market_forecast_service import market_data
+
+    _, history = market_data()
+    latest = history.loc[history.crop.eq("Wheat") & history.state.eq("Punjab"), "date"].max()
+    response = client.post("/api/market-forecast", json={"crop": "Wheat", "state": "Punjab"})
+    assert response.status_code == 200
+    assert response.json()["forecast_month"] == (latest + pd.DateOffset(months=1)).strftime("%Y-%m")

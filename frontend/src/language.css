@@ -1,0 +1,97 @@
+@font-face {
+  font-family: 'Noto Sans Devanagari';
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("/fonts/noto-sans-devanagari.woff2") format('woff2');
+  unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A;
+}
+
+@font-face {
+  font-family: 'Noto Sans Gurmukhi';
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("/fonts/noto-sans-gurmukhi.woff2") format('woff2');
+  unicode-range: U+0951-0952, U+0964-0965, U+0A01-0A76, U+200C-200D, U+20B9, U+25CC, U+262C, U+A830-A839;
+}
+
+.language-control { position: relative; }
+.language-trigger,
+.language-options button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 44px;
+  padding: 7px 12px;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--nav-ink);
+  font-size: .875rem;
+  font-weight: 650;
+  transition: background-color var(--nav-motion);
+}
+.language-trigger {
+  width: 100%;
+  border: 1px solid var(--nav-sage);
+}
+.language-trigger:hover,
+.language-trigger[aria-expanded="true"] { background: var(--nav-hover); }
+.language-chevron { transition: transform var(--nav-motion); }
+.language-trigger[aria-expanded="true"] .language-chevron { transform: rotate(180deg); }
+.language-options {
+  position: absolute;
+  top: calc(100% + 8px);
+  inset-inline-end: 0;
+  z-index: 1;
+  min-width: 162px;
+  display: grid;
+  gap: 2px;
+  padding: 5px;
+  border: 1px solid var(--nav-border);
+  border-radius: 12px;
+  background: var(--nav-menu);
+  box-shadow: 0 10px 25px var(--nav-shadow);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-5px);
+  transition: opacity var(--nav-motion), transform var(--nav-motion), visibility var(--nav-motion);
+}
+.language-options[data-open="true"] {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+  transition-property: opacity, transform;
+}
+.language-options button { border: 0; }
+.language-options button:hover { background: var(--nav-hover); }
+.language-options button[aria-pressed="true"] { background: var(--nav-selected); }
+.language-options button svg { color: var(--nav-sage); }
+.language-control [lang="hi"] { font-family: "Noto Sans Devanagari", "Kohinoor Devanagari", Mangal, sans-serif; }
+.language-control [lang="pa"] { font-family: "Noto Sans Gurmukhi", "Kohinoor Gurmukhi", Raavi, sans-serif; }
+.translation-fallback-note {
+  display: block;
+  margin-block-start: .25em;
+  font-weight: 400;
+  color: var(--text-muted, var(--muted, inherit));
+}
+@media (max-width: 360px) {
+  .language-trigger { padding-inline: 6px; gap: 4px; }
+  .language-trigger > svg { width: 14px; }
+}
+
+.session-pending {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  color: #315641;
+  background: #f6f7ef;
+  font-weight: 600;
+  animation: session-pending-show 0s .18s both;
+}
+@keyframes session-pending-show { from { visibility: hidden; } to { visibility: visible; } }

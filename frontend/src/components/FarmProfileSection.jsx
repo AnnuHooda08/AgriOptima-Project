@@ -1,6 +1,10 @@
-import React, { useState } from "react";
+import { useLanguage, useLocalizedValidation } from "../i18n";
+import React, { useRef, useState } from "react";
 import {
+  ArrowLeft,
   ArrowRight,
+  Check,
+  Info,
   MapPin,
   FlaskConical,
   CloudSun,
@@ -61,10 +65,20 @@ export default function FarmProfileSection({
   setProfile,
   onGeneratePlan,
   loading,
+  submitLabel = "Generate farm plan",
   supportedDistricts = [],
   onReset,
 }) {
+  const { t, name } = useLanguage();
+  const validation = useLocalizedValidation();
   const [step, setStep] = useState(0);
+  const heading = useRef(null);
+
+  function goToStep(next) {
+    if (next === step) return;
+    setStep(next);
+    requestAnimationFrame(() => heading.current?.focus());
+  }
   const change = (key, value) =>
     setProfile((previous) => ({ ...previous, [key]: value }));
   const districts = DISTRICTS[profile.state].filter(
@@ -72,35 +86,32 @@ export default function FarmProfileSection({
   );
   const fields =
     step === 0
-      ? [["area_ha", "Cultivated area", "hectares", 0.1, 1000, 0.1]]
+      ? [["area_ha", "Cultivated area", "hectares", 0.1, 1000]]
       : step === 1
         ? [
-            ["N", "Nitrogen (N)", "dataset units", 0, 300, 1],
-            ["P", "Phosphorus (P)", "dataset units", 0, 300, 1],
-            ["K", "Potassium (K)", "dataset units", 0, 300, 1],
-            ["ph", "Soil pH", "pH", 0, 14, 0.1],
+            ["N", "Nitrogen (N)", "dataset units", 0, 300],
+            ["P", "Phosphorus (P)", "dataset units", 0, 300],
+            ["K", "Potassium (K)", "dataset units", 0, 300],
+            ["ph", "Soil pH", "pH", 0, 14],
           ]
         : [
-            ["temperature", "Temperature", "°C", -10, 60, 0.1],
-            ["humidity", "Relative humidity", "%", 0, 100, 1],
-            ["rainfall", "Rainfall", "mm", 0, 2000, 1],
+            ["temperature", "Temperature", "°C", -10, 60],
+            ["humidity", "Relative humidity", "%", 0, 100],
+            ["rainfall", "Rainfall", "mm", 0, 2000],
           ];
   return (
     <section className="card profile-editor">
-      <div className="section-heading">
+      <div className="profile-step-heading">
         <div>
-          <span className="eyebrow">YOUR STARTING POINT</span>
-          <h2>Let’s get to know your field.</h2>
-          <p>
-            Use measurements from your soil report and the relevant growing
-            season.
-          </p>
+          <span className="estimate-step-count">{t("Step {{step}} of 3", { step: step + 1 })}</span>
+          <h2 ref={heading} tabIndex={-1}>{t(["Location and land", "Soil measurements", "Seasonal weather"][step])}</h2>
         </div>
         <button className="btn btn-secondary" type="button" onClick={onReset}>
-          <RotateCcw size={15} /> Example values
+          <RotateCcw size={15} aria-hidden="true" />
+          {t("Example values")}
         </button>
       </div>
-      <div className="form-steps">
+      <nav className="form-steps" aria-label={t("Estimate steps")}>
         {[
           [MapPin, "The field"],
           [FlaskConical, "The soil"],
@@ -111,29 +122,29 @@ export default function FarmProfileSection({
             type="button"
             aria-current={step === i ? "step" : undefined}
             className={step === i ? "current" : ""}
-            onClick={() => setStep(i)}
+            onClick={() => goToStep(i)}
           >
-            <span>{i + 1}</span>
-            <Icon size={16} />
-            {label}
+            <span aria-hidden="true"><Icon size={17} /></span>
+            {t(label)}
           </button>
         ))}
-      </div>
+      </nav>
       <form
+        {...validation}
         onSubmit={(event) => {
           event.preventDefault();
-          if (step < 2) setStep(step + 1);
+          if (step < 2) goToStep(step + 1);
           else onGeneratePlan();
         }}
       >
-        <div className="grid-2">
+        <div key={step} className="grid-2 profile-step-fields">
           {step === 0 && (
             <>
               <label className="form-group">
-                <span className="form-label">State</span>
+                <span className="form-label">{t("State")}</span>
                 <select
                   className="form-control"
-                  aria-label="State"
+                  aria-label={t("State")}
                   value={profile.state}
                   onChange={(e) =>
                     setProfile((p) => ({
@@ -149,57 +160,57 @@ export default function FarmProfileSection({
                   }
                 >
                   {Object.keys(DISTRICTS).map((s) => (
-                    <option key={s}>{s}</option>
+                    <option key={s} value={s}>{name(s)}</option>
                   ))}
                 </select>
               </label>
               <label className="form-group">
-                <span className="form-label">District</span>
+                <span className="form-label">{t("District")}</span>
                 <select
                   className="form-control"
-                  aria-label="District"
+                  aria-label={t("District")}
                   value={profile.district}
                   onChange={(e) => change("district", e.target.value)}
                 >
                   {districts.map((d) => (
                     <option key={d} value={d}>
-                      {d.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase())}
+                      {name(d, d.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase()))}
                     </option>
                   ))}
                 </select>
               </label>
               <label className="form-group">
-                <span className="form-label">Growing season</span>
+                <span className="form-label">{t("Growing season")}</span>
                 <select
                   className="form-control"
-                  aria-label="Growing season"
+                  aria-label={t("Growing season")}
                   value={profile.season}
                   onChange={(e) => change("season", e.target.value)}
                 >
-                  <option>Kharif</option>
-                  <option>Rabi</option>
+                  <option value="Kharif">{name("Kharif")}</option>
+                  <option value="Rabi">{name("Rabi")}</option>
                   <option value="Whole Year" disabled>
-                    Whole Year — reporting category only
+                    {t("Whole Year — reporting category only")}
                   </option>
                 </select>
               </label>
             </>
           )}
-          {fields.map(([key, label, unit, min, max, stepSize]) => (
+          {fields.map(([key, label, unit, min, max]) => (
             <label className="form-group" key={key}>
               <span className="form-label">
-                {label}
-                <small>{unit}</small>
+                {t(label)}
+                <small>{t(unit)}</small>
               </span>
               <input
                 required
                 className="form-control"
                 type="number"
-                aria-label={label}
+                aria-label={t(label)}
                 value={profile[key]}
                 min={min}
                 max={max}
-                step={stepSize}
+                step="any"
                 onChange={(e) =>
                   change(
                     key,
@@ -212,11 +223,11 @@ export default function FarmProfileSection({
           {step === 2 && (
             <label className="form-group">
               <span className="form-label">
-                Storage before sale<small>months</small>
+                {t("Storage before sale")}<small>{t("months")}</small>
               </span>
               <select
                 className="form-control"
-                aria-label="Storage before sale"
+                aria-label={t("Storage before sale")}
                 value={profile.storage_months}
                 onChange={(e) =>
                   change("storage_months", Number(e.target.value))
@@ -224,9 +235,7 @@ export default function FarmProfileSection({
               >
                 {[0, 1, 2, 3, 6, 12].map((m) => (
                   <option key={m} value={m}>
-                    {m === 0
-                      ? "Sell at harvest"
-                      : `${m} month${m > 1 ? "s" : ""}`}
+                    {m === 0 ? t("Sell at harvest") : t(m === 1 ? "{{count}} month" : "{{count}} months", { count: m })}
                   </option>
                 ))}
               </select>
@@ -235,15 +244,13 @@ export default function FarmProfileSection({
         </div>
         {profile.season === "Whole Year" && (
           <div className="alert alert-warning">
-            Choose Kharif or Rabi in The field. “Whole Year” is a historical
-            reporting label, not a third planting season. Summer planning
-            requires separate seasonal data.
+            {t("Choose Kharif or Rabi in The field. “Whole Year” is a historical reporting label, not a third planting season. Summer planning requires separate seasonal data.")}
           </div>
         )}
         {step === 2 && (
           <details className="optional-costs">
-            <summary>Add your farming expenses (optional)</summary>
-            <p>Know your costs? Enter them here for a better estimate of your earnings. The amounts below are examples, not local rates.</p>
+            <summary>{t("Add your farming expenses (optional)")}</summary>
+            <p>{t("Know your costs? Enter them here for a better estimate of your earnings. The amounts below are examples, not local rates.")}</p>
             <div className="grid-2">
               {[
                 ["cultivation_cost_per_ha", "Growing the crop", "₹ per hectare", "Seeds, fertiliser, labour and other growing expenses.", 10000000],
@@ -252,31 +259,34 @@ export default function FarmProfileSection({
                 ["packaging_cost_per_quintal", "Bags and packing", "₹ per quintal", "What you pay to pack 100 kg of produce.", 100000],
               ].map(([key, label, unit, help, max]) => (
                 <label className="form-group" key={key}>
-                  <span className="form-label">{label}<small>{unit}</small></span>
-                  <input className="form-control" aria-label={label} type="number" min="0" max={max} step="0.01" required value={profile[key]} onChange={e => change(key, e.target.value === "" ? "" : Number(e.target.value))} />
-                  <small>{help}</small>
+                  <span className="form-label">{t(label)}<small>{t(unit)}</small></span>
+                  <input className="form-control" aria-label={t(label)} type="number" min="0" max={max} step="0.01" required value={profile[key]} onChange={e => change(key, e.target.value === "" ? "" : Number(e.target.value))} />
+                  <small>{t(help)}</small>
                 </label>
               ))}
             </div>
           </details>
         )}
         <div className="field-note">
-          {step === 0
-            ? "One hectare is about 2.47 acres."
-            : step === 1
-              ? "Enter the N, P and K values in the source dataset’s scale. Check the units on your soil report before using them."
-              : "Enter the expected weather for the growing season. For rainfall, enter the total for the season, not just today’s rain."}
+          <Info size={17} aria-hidden="true" />
+          <span>
+            {t(step === 0
+              ? "One hectare is about 2.47 acres."
+              : step === 1
+                ? "Enter the N, P and K values in the source dataset’s scale. Check the units on your soil report before using them."
+                : "Enter the expected weather for the growing season. For rainfall, enter the total for the season, not just today’s rain.")}
+          </span>
         </div>
         <div className="form-footer">
-          <span>Step {step + 1} of 3 · Saved on this browser</span>
+          <span className="estimate-local-note"><Check size={16} aria-hidden="true" />{t("Draft saved in this browser")}</span>
           <div>
             {step > 0 && (
               <button
                 className="btn btn-secondary"
                 type="button"
-                onClick={() => setStep(step - 1)}
+                onClick={() => goToStep(step - 1)}
               >
-                Back
+                <ArrowLeft size={16} aria-hidden="true" />{t("Back")}
               </button>
             )}
             <button
@@ -284,11 +294,11 @@ export default function FarmProfileSection({
               disabled={loading || profile.season === "Whole Year"}
               type="submit"
             >
-              {loading
+              {t(loading
                 ? "Preparing your plan…"
                 : step < 2
                   ? "Continue"
-                  : "Generate farm plan"}
+                  : submitLabel)}
               <ArrowRight size={17} />
             </button>
           </div>

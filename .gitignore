@@ -33,3 +33,7 @@ frontend/dist/
 /study_material/
 /study_materials/
 /pdf_output/
+
+# Local authentication database and runtime settings
+/backend/.local/
+.env

@@ -1,15 +1,10 @@
-import logging
-from typing import Dict, Any, Optional
-from app.schemas.mandi import MandiAnalysisResponse, ExperimentalForecastMetric
-
-logger = logging.getLogger(__name__)
-
 from functools import lru_cache
-from pathlib import Path
+
 import pandas as pd
-import numpy as np
-import joblib
-from app.core.config import DATASETS_DIR, BASE_DIR
+from app.core.config import DATASETS_DIR
+from app.schemas.mandi import MandiAnalysisResponse
+
+REFERENCE_PRICES = DATASETS_DIR / "mandi_latest_references.parquet"
 
 CROP_FILES = {
     "Bajra": "Bajra(Pearl Millet-Cumbu)", "Barley": "Barley (Jau)",
@@ -23,24 +18,26 @@ CROP_FILES = {
     "Rapeseed &Mustard": "Mustard", "Cotton(lint)": "Cotton", "Soyabean": "Soyabean",
 }
 
+@lru_cache(maxsize=1)
+def reference_crop_names():
+    names = pd.read_parquet(REFERENCE_PRICES, columns=["commodity"]).commodity.unique()
+    return {name.casefold(): name for name in names}
+
+
 @lru_cache(maxsize=64)
 def dataset_prices(crop):
-    # Cache the cleaned table so repeated requests do not reread large CSVs.
-    name = next((value for key,value in CROP_FILES.items() if key.casefold() == crop.casefold()), crop)
-    path = DATASETS_DIR / "india_mandi_prices_2000_2024" / (name + ".csv")
-    if not path.is_file():
+    # The compact archive retains the latest month for every exact region.
+    aliases = {key.casefold(): value for key, value in CROP_FILES.items()}
+    name = aliases.get(crop.casefold(), crop)
+    source_name = reference_crop_names().get(name.casefold())
+    if source_name is None:
         raise ValueError("No recorded market price is available for this crop.")
-    columns = ["State Name", "District Name", "Market Name", "Modal Price (Rs./Quintal)", "Reported Date"]
-    data = pd.read_csv(path, usecols=lambda col: col in columns or col == "Modal Price").drop_duplicates()
-    if columns[3] not in data.columns:
-        data = data.rename(columns={"Modal Price": columns[3]})
-    data["price"] = pd.to_numeric(data[columns[3]], errors="coerce")
-    data["date"] = pd.to_datetime(data[columns[4]], format="%d %b %Y", errors="coerce")
-    data["date"] = data["date"].fillna(pd.to_datetime(data[columns[4]], format="%Y-%m-%d", errors="coerce"))
-    clean = data.loc[data.date.notna() & np.isfinite(data.price) & data.price.gt(0)].copy()
-    if clean.empty:
-        raise ValueError("No valid recorded market prices are available for this crop.")
-    return clean
+    return pd.read_parquet(
+        REFERENCE_PRICES,
+        columns=["State Name", "District Name", "date", "price"],
+        filters=[("commodity", "==", source_name)],
+    )
+
 
 class MandiService:
     @staticmethod
