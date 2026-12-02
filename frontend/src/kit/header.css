@@ -76,6 +76,16 @@
 .farm-nav-link[aria-current="page"], .farm-nav-link[data-current="true"],
 .farm-account-toggle[data-current="true"], .farm-dropdown a[aria-current="page"] { background: var(--nav-selected); }
 .farm-account-toggle { border-color: var(--nav-border); }
+.farm-listen { width: 40px; padding-inline: 0; border-color: var(--nav-border); }
+.farm-nav-actions .listen-error {
+  position: absolute;
+  inset: 100% 12px auto auto;
+  max-width: calc(100vw - 24px);
+  padding: 8px 12px;
+  border: 1px solid var(--nav-border);
+  border-radius: 8px;
+  background: var(--nav-menu);
+}
 .farm-account-toggle > svg:first-child, .farm-weather-link > svg { color: var(--nav-sage); }
 .farm-header .language-trigger { border-color: var(--nav-border); font-weight: 600; padding-inline: 9px; }
 .farm-dropdown {

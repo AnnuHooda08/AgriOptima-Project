@@ -245,14 +245,15 @@ html:is(:lang(hi), :lang(pa)) .workspace-page .tool-application { font-family: i
 .prediction-result-overview .metric-value { font-size: clamp(32px, 5vw, 62px); line-height: 1.2; margin: 0 0 10px; overflow-wrap: anywhere; }
 .prediction-result-overview .metric-value small { font-size: 1rem; font-weight: 600; display: inline-block; }
 .prediction-result-overview p:not(.metric-value) { margin: 0; color: var(--muted); }
-.workspace-page .prediction-result-overview .result-listen {
+.workspace-page .result-surface .result-listen {
   margin-top: 14px;
   min-height: 44px;
   background: var(--nav-background);
   color: var(--nav-ink);
 }
-.workspace-page .prediction-result-overview .result-listen:hover,
-.workspace-page .prediction-result-overview .result-listen:focus-visible { background: var(--nav-hover); }
+.workspace-page .result-surface .result-listen:hover,
+.workspace-page .result-surface .result-listen:focus-visible { background: var(--nav-hover); }
+.result-surface .listen-error { display: block; margin-top: 8px; }
 .workspace-page .result-surface :is(.crop-recommendation, .yield-result-intro, .prediction-result-overview):not(:has(figure)) { grid-template-columns: minmax(0, 1fr); }
 .workspace-page .result-surface .crop-result-photo { margin: 0; }
 .workspace-page .result-surface .crop-result-photo img { max-height: 340px; }

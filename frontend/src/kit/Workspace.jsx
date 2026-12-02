@@ -117,7 +117,7 @@ export default function Workspace({ slug }) {
   );
 
   return (
-    <PageFrame currentTool={slug} theme={theme}>
+    <PageFrame currentTool={slug} theme={theme} pageGuide={showingResult ? tools[slug].reading : tools[slug].instructions}>
       {showingResult ? (
         <section className="workspace-result section" aria-labelledby="workspace-title">
           <button type="button" className="workspace-back" onClick={() => changeView(false, data)}>

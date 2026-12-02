@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { ArrowRight, Bookmark, ChevronDown, CloudSun, LayoutGrid, Menu, Sprout, Store, TrendingUp, UserRound, Wheat, X } from "lucide-react";
 import LanguageSelect from "../components/LanguageSelect";
+import ListenButton from "../components/ListenButton";
 import { useLanguage } from "../i18n";
 import { homeUrl, profileUrl, savedPlansUrl, toolUrl, weatherUrl } from "./paths";
 
@@ -11,7 +12,15 @@ const tools = [
   ["post-harvest-loss", "Post-harvest loss", Wheat],
 ];
 
-export default function SiteHeader({ currentTool, currentPage }) {
+const pageGuides = {
+  login: "Sign in to open your AgriOptima profile.",
+  signup: "Create your AgriOptima account to keep your field and results separate.",
+  weather: "Select your state and district to see the weather forecast.",
+  profile: "Use the same field details across Crop Suitability and Crop Yield. Changes will be used for your next estimate.",
+  "saved-plans": "Your saved plans.",
+};
+
+export default function SiteHeader({ currentTool, currentPage, pageGuide }) {
   const { t } = useLanguage();
   const accountPage = currentPage === "login" || currentPage === "signup";
   const header = useRef(null);
@@ -96,6 +105,7 @@ export default function SiteHeader({ currentTool, currentPage }) {
           </nav>
         )}
         <div className="farm-nav-actions">
+          <ListenButton pageGuide text={t(pageGuide ?? pageGuides[currentPage] ?? "Use the tools to explore what to grow, how much you might harvest, and what you might get at the mandi. See your district weather and revisit your saved plans here too.")} />
           <LanguageSelect onOpen={closeNavigation} />
           {!accountPage && (
             <>

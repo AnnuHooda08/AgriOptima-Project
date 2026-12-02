@@ -1,4 +1,5 @@
 import { useLanguage } from "../i18n";
+import ListenButton from "./ListenButton";
 import DownloadResultReport from "./DownloadResultReport";
 import CropPhoto from "./CropPhoto";
 import RainfallWhatIf from "./RainfallWhatIf";
@@ -73,6 +74,7 @@ export default function CropRecommendationsSection({
               ? "This suggestion uses your soil and weather details and crop records for this growing season."
               : "This suggestion uses the soil and weather details you entered.")}
           </p>
+          <ListenButton text={`${t(selectedPlan ? "Recommended crop" : "Suggested crop")}. ${name(primaryCrop)}. ${name(season)}.`} />
         </div>
         <CropPhoto key={primaryCrop} crop={primaryCrop} />
       </div>
