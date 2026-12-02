@@ -1,9 +1,11 @@
-.farm-header {
+:root {
   --nav-background: #F5EEDB;
   --nav-ink: #20351E;
+  --nav-hover: #E8EBD9;
+}
+.farm-header {
   --nav-sage: #49632E;
   --nav-menu: #FFFCF5;
-  --nav-hover: #E8EBD9;
   --nav-selected: #DCE5CC;
   --nav-border: #E3DCC7;
   --nav-shadow: #20351e26;
@@ -73,7 +75,7 @@
 .farm-dropdown a:hover { background: var(--nav-hover); }
 .farm-nav-link[aria-current="page"], .farm-nav-link[data-current="true"],
 .farm-account-toggle[data-current="true"], .farm-dropdown a[aria-current="page"] { background: var(--nav-selected); }
-.farm-account-toggle { border-color: var(--nav-border); background: var(--nav-menu); }
+.farm-account-toggle { border-color: var(--nav-border); }
 .farm-account-toggle > svg:first-child, .farm-weather-link > svg { color: var(--nav-sage); }
 .farm-header .language-trigger { border-color: var(--nav-border); font-weight: 600; padding-inline: 9px; }
 .farm-dropdown {

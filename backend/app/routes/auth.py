@@ -1,8 +1,9 @@
 import os
+from typing import Annotated
 from urllib.parse import urlsplit
 
 from fastapi import APIRouter, Depends, HTTPException, Request, Response
-from pydantic import BaseModel, EmailStr, SecretStr
+from pydantic import BaseModel, EmailStr, SecretStr, StringConstraints
 
 from app.services import accounts
 
@@ -18,9 +19,21 @@ class Credentials(BaseModel):
     password: SecretStr
 
 
+ProfileText = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=100)]
+
+
+class SignupCredentials(Credentials):
+    full_name: ProfileText
+    state: ProfileText
+    district: ProfileText
+
+
 class Account(BaseModel):
     id: str
     email: str
+    full_name: str | None = None
+    state: str | None = None
+    district: str | None = None
 
 
 def origin_guard(request: Request) -> None:
@@ -63,13 +76,14 @@ def start_session(request: Request, response: Response, account: dict) -> dict:
 
 
 @router.post("/signup", response_model=Account, status_code=201, dependencies=[Depends(origin_guard)])
-def signup(credentials: Credentials, request: Request, response: Response):
+def signup(credentials: SignupCredentials, request: Request, response: Response):
     limit(request, "signup", 10)
     password = credentials.password.get_secret_value()
     encoded = password.encode("utf-8")
     if len(password) < 8 or len(encoded) > 72:
         raise HTTPException(422, "Use at least 8 characters and at most 72 bytes for your password.")
-    account = accounts.create_account(str(credentials.email).casefold(), encoded)
+    profile = credentials.model_dump(include={"full_name", "state", "district"})
+    account = accounts.create_account(str(credentials.email).casefold(), encoded, profile)
     if account is None:
         raise HTTPException(409, "An account already uses this email. Sign in instead.")
     return start_session(request, response, account)

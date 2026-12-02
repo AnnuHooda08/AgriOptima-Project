@@ -32,6 +32,12 @@ def initialize(path: Path) -> None:
                 account_id TEXT NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
                 expires_at INTEGER NOT NULL
             );
+            CREATE TABLE IF NOT EXISTS account_profiles (
+                account_id TEXT PRIMARY KEY REFERENCES accounts(id) ON DELETE CASCADE,
+                full_name TEXT NOT NULL,
+                state TEXT NOT NULL,
+                district TEXT NOT NULL
+            );
             CREATE TABLE IF NOT EXISTS auth_settings (
                 name TEXT PRIMARY KEY,
                 value BLOB NOT NULL
@@ -95,8 +101,8 @@ def allow_attempt(client: str, action: str, limit: int) -> bool:
         return row["attempts"] <= limit
 
 
-def create_account(email: str, password: bytes) -> dict | None:
-    account = {"id": uuid4().hex, "email": email}
+def create_account(email: str, password: bytes, profile: dict[str, str]) -> dict | None:
+    account = {"id": uuid4().hex, "email": email, **profile}
     password_hash = bcrypt.hashpw(password, bcrypt.gensalt(rounds=12))
     with database() as db:
         result = db.execute(
@@ -104,7 +110,14 @@ def create_account(email: str, password: bytes) -> dict | None:
                ON CONFLICT(email) DO NOTHING""",
             (account["id"], email, password_hash),
         )
-    return account if result.rowcount else None
+        if not result.rowcount:
+            return None
+        db.execute(
+            """INSERT INTO account_profiles (account_id, full_name, state, district)
+               VALUES (:id, :full_name, :state, :district)""",
+            account,
+        )
+    return account
 
 
 @lru_cache(maxsize=1)
@@ -114,11 +127,18 @@ def placeholder_hash() -> bytes:
 
 def verify_password(email: str, password: bytes) -> dict | None:
     with database() as db:
-        row = db.execute("SELECT id, email, password_hash FROM accounts WHERE email = ?", (email,)).fetchone()
+        row = db.execute(
+            """SELECT accounts.id, email, password_hash, full_name, state, district FROM accounts
+               LEFT JOIN account_profiles ON account_profiles.account_id = accounts.id
+               WHERE email = ?""",
+            (email,),
+        ).fetchone()
     fallback = placeholder_hash()
     valid = bcrypt.checkpw(password, row["password_hash"] if row else fallback)
     if valid and row is not None:
-        return {"id": row["id"], "email": row["email"]}
+        account = dict(row)
+        del account["password_hash"]
+        return account
     return None
 
 
@@ -162,8 +182,9 @@ def session_account(token: str | None) -> dict | None:
         return None
     with database() as db:
         row = db.execute(
-            """SELECT accounts.id, accounts.email FROM accounts
+            """SELECT accounts.id, accounts.email, full_name, state, district FROM accounts
                JOIN sessions ON sessions.account_id = accounts.id
+               LEFT JOIN account_profiles ON account_profiles.account_id = accounts.id
                WHERE sessions.id = ? AND accounts.id = ? AND sessions.expires_at > ?""",
             (claims["jti"], claims["sub"], int(time())),
         ).fetchone()

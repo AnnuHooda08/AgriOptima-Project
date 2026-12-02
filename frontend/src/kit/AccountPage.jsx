@@ -29,7 +29,18 @@ export default function AccountPage({ signup }) {
     setBusy(true);
     setError("");
     try {
-      await accountRequest(signup ? "signup" : "login", { email: email.trim(), password });
+      const details = new FormData(event.currentTarget);
+      const profile = signup ? {
+        full_name: details.get("full_name").trim(),
+        state: details.get("state").trim(),
+        district: details.get("district").trim(),
+      } : {};
+      if (signup && Object.values(profile).some(value => !value)) {
+        setError("Enter your full name, state and district.");
+        setBusy(false);
+        return;
+      }
+      await accountRequest(signup ? "signup" : "login", { email: email.trim(), password, ...profile });
       announceSessionChange();
       window.location.replace(profileUrl);
     } catch (failure) {
@@ -58,6 +69,17 @@ export default function AccountPage({ signup }) {
             <p>{t(signup ? "Create your AgriOptima account to keep your field and results separate." : "Sign in to open your AgriOptima profile.")}</p>
           </header>
           <form {...validation} onSubmit={submit} aria-busy={busy}>
+            {signup && [
+              ["full_name", "Full name", "name"],
+              ["state", "State", "address-level1"],
+              ["district", "District", "address-level2"],
+            ].map(([name, label, autoComplete]) => (
+              <div className="form-group" key={name}>
+                <label className="form-label" htmlFor={`account-${name}`}>{t(label)}</label>
+                <input id={`account-${name}`} name={name} className="form-control" type="text"
+                  autoComplete={autoComplete} required maxLength={100} onChange={() => setError("")} />
+              </div>
+            ))}
             <div className="form-group">
               <label className="form-label" htmlFor="account-email">{t("Email address")}</label>
               <input id="account-email" name="email" className="form-control" type="email" autoComplete="username"

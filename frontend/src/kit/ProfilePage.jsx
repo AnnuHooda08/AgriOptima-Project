@@ -290,8 +290,9 @@ export default function ProfilePage() {
           <h2><UserRound size={20} aria-hidden="true" />{t("Account")}</h2>
           {account ? (
             <>
+              {account.full_name && <p className="profile-account-email">{account.full_name}</p>}
               <p className="profile-account-email">{account.email}</p>
-              <p>{t("Your profile stays in this browser.")}</p>
+              {account.district && account.state && <p>{account.district}, {account.state}</p>}
               <button type="button" className="profile-edit-button" disabled={signOutStatus === "Please wait…"} onClick={signOut}>
                 <LogOut size={16} aria-hidden="true" />{t(signOutStatus === "Please wait…" ? signOutStatus : "Sign out")}
               </button>

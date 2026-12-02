@@ -6,7 +6,6 @@
   --line: #ded8c8;
   --landing-paper: #fffdf7;
   --landing-sage: #ebefe3;
-  --landing-gold: #edcf96;
   --landing-copy: #fff9ed;
   --landing-heading: Georgia, "Times New Roman", serif;
   --landing-gutter: max(clamp(20px, 6vw, 100px), calc((100% - 1210px) / 2));
@@ -84,14 +83,14 @@ html:is(:lang(hi), :lang(pa)) .landing-page h2:not(.sr-only) {
 .landing-page .closing .button {
   min-height: 48px;
   padding: 11px 18px;
-  background: var(--landing-gold);
-  color: var(--ink);
+  background: var(--nav-background);
+  color: var(--nav-ink);
   letter-spacing: normal;
   font-size: 1rem;
   font-weight: 650;
 }
 .landing-page .opening-action:hover,
-.landing-page .closing .button:hover { background: #f6dfb2; }
+.landing-page .closing .button:hover { background: var(--nav-hover); }
 
 .landing-page .opening-scroll {
   bottom: clamp(16px, 5vh, 46px);
