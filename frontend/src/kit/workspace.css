@@ -244,7 +244,15 @@ html:is(:lang(hi), :lang(pa)) .workspace-page .tool-application { font-family: i
 .prediction-result-overview h2 { margin: 0 0 8px; font-weight: 650; font-size: clamp(20px, 2.75vw, 32px); letter-spacing: -.025em; line-height: 1.22; }
 .prediction-result-overview .metric-value { font-size: clamp(32px, 5vw, 62px); line-height: 1.2; margin: 0 0 10px; overflow-wrap: anywhere; }
 .prediction-result-overview .metric-value small { font-size: 1rem; font-weight: 600; display: inline-block; }
-.prediction-result-overview p:last-child { margin: 0; color: var(--muted); }
+.prediction-result-overview p:not(.metric-value) { margin: 0; color: var(--muted); }
+.workspace-page .prediction-result-overview .result-listen {
+  margin-top: 14px;
+  min-height: 44px;
+  background: var(--nav-background);
+  color: var(--nav-ink);
+}
+.workspace-page .prediction-result-overview .result-listen:hover,
+.workspace-page .prediction-result-overview .result-listen:focus-visible { background: var(--nav-hover); }
 .workspace-page .result-surface :is(.crop-recommendation, .yield-result-intro, .prediction-result-overview):not(:has(figure)) { grid-template-columns: minmax(0, 1fr); }
 .workspace-page .result-surface .crop-result-photo { margin: 0; }
 .workspace-page .result-surface .crop-result-photo img { max-height: 340px; }

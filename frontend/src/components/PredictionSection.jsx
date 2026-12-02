@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Square, Volume2 } from "lucide-react";
 import { LocalizedText, useLanguage, useLocalizedValidation } from "../i18n";
 import { request } from "../api";
 import CropPhoto from "./CropPhoto";
@@ -96,6 +96,8 @@ export default function PredictionSection({ kind, initialResult, onResult }) {
 export function PredictionResult({ kind, result, state }) {
   const { t, name, language } = useLanguage();
   const [voices, setVoices] = useState([]);
+  const [playing, setPlaying] = useState(false);
+  const utterance = useRef(null);
   const market = kind === "market";
   const regionLabel = value => value === "All" ? t("All recorded states") : name(value);
 
@@ -108,6 +110,15 @@ export function PredictionResult({ kind, result, state }) {
     return () => speech.removeEventListener("voiceschanged", updateVoices);
   }, []);
 
+  useEffect(() => {
+    setPlaying(false);
+    return () => {
+      if (!utterance.current) return;
+      utterance.current = null;
+      window.speechSynthesis.cancel();
+    };
+  }, [result, language]);
+
   const value = market ? "₹" + result.predicted_price.toLocaleString("en-IN") : result.loss_percentage + "%";
   const unit = t(market ? "per quintal" : "estimated loss");
   const recordedPrices = (result?.history ?? []).map(entry => entry.price).filter(Number.isFinite);
@@ -115,11 +126,25 @@ export function PredictionResult({ kind, result, state }) {
   const voice = voices.find(item => item.lang.toLowerCase().split(/[-_]/)[0] === language);
 
   function readResult() {
+    const speech = window.speechSynthesis;
+    if (utterance.current) {
+      utterance.current = null;
+      speech.cancel();
+      setPlaying(false);
+      return;
+    }
     const message = new SpeechSynthesisUtterance(`${name(result.crop)}. ${value} ${unit}`);
     message.lang = language === "en" ? "en-IN" : `${language}-IN`;
     message.voice = voice;
-    window.speechSynthesis.cancel();
-    window.speechSynthesis.speak(message);
+    message.onend = message.onerror = () => {
+      if (utterance.current !== message) return;
+      utterance.current = null;
+      setPlaying(false);
+    };
+    speech.cancel();
+    utterance.current = message;
+    setPlaying(true);
+    speech.speak(message);
   }
 
   return (
@@ -129,6 +154,12 @@ export function PredictionResult({ kind, result, state }) {
           <h2>{name(result.crop)} · {regionLabel(state)}</h2>
           <p className="metric-value">{value} <small>{unit}</small></p>
           <p><LocalizedText text={result.source} /></p>
+          {voice && (
+            <button type="button" className="btn btn-secondary result-listen" onClick={readResult}>
+              {playing ? <Square size={17} aria-hidden="true" /> : <Volume2 size={19} aria-hidden="true" />}
+              {t(playing ? "Stop audio" : "Listen to result")}
+            </button>
+          )}
         </div>
         <CropPhoto key={result.crop} crop={result.crop} />
       </div>
@@ -169,9 +200,6 @@ export function PredictionResult({ kind, result, state }) {
           },
         ]}
       />
-      {voice && (
-        <button className="text-button" onClick={readResult}>{t("Read result aloud")}</button>
-      )}
     </div>
   );
 }
