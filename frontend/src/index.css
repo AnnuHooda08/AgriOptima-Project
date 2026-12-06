@@ -26,18 +26,8 @@ body { margin: 0; }
   to { transform: translateX(275%); }
 }
 
-@keyframes profile-fields-enter {
-  from { transform: translateY(4px); }
-  to { transform: translateY(0); }
-}
-
 @keyframes rainfall-fall {
   to { background-position: -38px 22px, -63px 40px; }
-}
-
-@keyframes seasonal-bar-fill {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
 }
 
 @scope (.tool-application) {:scope {
@@ -1889,7 +1879,6 @@ p {
 
 .profile-step-fields {
   row-gap: 4px;
-  animation: profile-fields-enter 180ms ease-out both;
 }
 
 .rainfall-tool {
@@ -2021,24 +2010,6 @@ p {
   background: repeating-linear-gradient(115deg, #ae592d 0 5px, #cb783c 5px 8px);
 }
 
-.harvest-loss-legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 22px;
-}
-
-.harvest-loss-legend > div {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-}
-
-.harvest-loss-legend > div > span {
-  width: 10px;
-  height: 10px;
-  border-radius: 3px;
-  flex: none;
-}
 
 @media (max-width: 650px) {
   .rainfall-tool-grid {
@@ -2126,8 +2097,6 @@ p {
   height: 100%;
   border-radius: inherit;
   background: #65876d;
-  transform-origin: left center;
-  animation: seasonal-bar-fill 360ms ease-out both;
 }
 
 .seasonal-option-primary .seasonal-option-track > div {
@@ -2294,4 +2263,65 @@ p {
   margin: 0;
   font-weight: 650;
 }
+}
+
+.harvest-bag-stage {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+  justify-items: center;
+  position: relative;
+  width: min(430px, 100%);
+  gap: 12px;
+  margin: 8px auto 14px;
+}
+
+.harvest-bag {
+  width: 62px;
+  height: 74px;
+  display: grid;
+  place-items: center;
+  border-radius: 28% 28% 19% 19%;
+  border: 2px solid currentColor;
+  background-image: repeating-linear-gradient(82deg, transparent 0 8px, #fff2 8px 10px);
+  transform-origin: bottom;
+}
+
+.harvest-bag-full {
+  position: absolute;
+  top: 0;
+  z-index: 1;
+  background-color: #dfcaa2;
+  color: #483818;
+  font-weight: 800;
+  animation: harvest-full .85s both;
+}
+
+.harvest-bag-kept,
+.harvest-bag-lost {
+  height: calc(11px + 63px * var(--portion));
+  animation: harvest-split .65s .5s both;
+}
+
+.harvest-bag-kept { background-color: #8aae7c; color: #385437; --split-origin: 65px; }
+.harvest-bag-lost { background-color: #d9a478; color: #714325; --split-origin: -65px; }
+
+.harvest-portion { display: grid; grid-template-rows: 74px auto; justify-items: center; align-items: end; align-self: start; text-align: center; gap: 6px; }
+.harvest-portion p { margin: 0; }
+.harvest-portion strong { display: block; }
+
+@keyframes harvest-full {
+  0% { opacity: 0; transform: translateY(8px) scale(.9); }
+  25%, 58% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: scale(.92); }
+}
+
+@keyframes harvest-split {
+  from { opacity: 0; transform: translateX(var(--split-origin)) scale(.7); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .harvest-bag { animation: none; }
+  .harvest-bag-full { display: none; }
 }

@@ -33,12 +33,14 @@ export default function YieldProductionSection({ selectedPlan, profile }) {
         <div>
           <h2 className="card-title">{name(selectedPlan.crop)}</h2>
           <p>{name(profile.district, profile.district.toLowerCase().replace(/\b\w/g, letter => letter.toUpperCase()))} · {name(profile.state)} · {name(profile.season)}</p>
-          <ListenButton text={`${name(selectedPlan.crop)}. ${t("Yield per hectare")} ${yieldVal} ${t("tonnes per hectare")}. ${t("Gross Production")} ${tonnes} ${t("tonnes")}.`} />
+          <ListenButton text={t("For {{crop}}, the estimated yield is {{yield}} tonnes per hectare. For your {{area}} hectares, that is about {{harvest}} tonnes in total.", {
+            crop: name(selectedPlan.crop), yield: yieldVal, area, harvest: tonnes,
+          })} />
         </div>
         <CropPhoto key={selectedPlan.crop} crop={selectedPlan.crop} />
       </div>
 
-      <div className="grid-3" style={{ marginBottom: "1.5rem" }}>
+      <div className="grid-3 yield-result-metrics" style={{ marginBottom: "1.5rem" }}>
         <div className="metric-box">
           <div className="metric-label">{t("Yield per hectare")}</div>
           <div className="metric-value">

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>NSMicrophoneUsageDescription</key>
+    <string>Record a field measurement when you choose voice entry.</string>
+    <key>AgriOptimaServerURL</key>
+    <string>$(AGRI_SERVER_URL)</string>
+    <key>AgriOptimaPreviousUSBAddress</key>
+    <string>$(AGRI_PREVIOUS_USB_ADDRESS)</string>
+    <key>AgriOptimaUSBRootCA</key>
+    <string>$(AGRI_USB_ROOT_CA)</string>
+    <key>NSLocalNetworkUsageDescription</key>
+    <string>AgriOptima connects to the project server on your Mac during development.</string>
+    <key>NSAppTransportSecurity</key>
+    <dict>
+        <key>NSAllowsLocalNetworking</key>
+        <true/>
+    </dict>
+</dict>
+</plist>

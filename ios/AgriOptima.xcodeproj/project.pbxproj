@@ -1,0 +1,274 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0000000000000000000000F5 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000F4 /* Localizable.xcstrings */; };
+		0000000000000000000000F3 /* VoiceEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000F2 /* VoiceEntry.swift */; };
+		0000000000000000000000F1 /* Language.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000F0 /* Language.swift */; };
+		000000000000000000000061 /* FarmDesign.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000060 /* FarmDesign.swift */; };
+		000000000000000000000028 /* API.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000014 /* API.swift */; };
+		000000000000000000000029 /* AgriOptimaApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000015 /* AgriOptimaApp.swift */; };
+		00000000000000000000002A /* PredictionScreens.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000016 /* PredictionScreens.swift */; };
+		00000000000000000000002B /* WorkspaceScreens.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000017 /* WorkspaceScreens.swift */; };
+		00000000000000000000002C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000018 /* Assets.xcassets */; };
+		00000000000000000000002D /* Districts.json in Resources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000019 /* Districts.json */; };
+		00000000000000000000002F /* CropPhotos.json in Resources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000001B /* CropPhotos.json */; };
+		000000000000000000000033 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000001F /* PrivacyInfo.xcprivacy */; };
+		000000000000000000000034 /* Report.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000020 /* Report.swift */; };
+		000000000000000000000035 /* ReportTranslations.json in Resources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000021 /* ReportTranslations.json */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		0000000000000000000000F4 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		0000000000000000000000F2 /* VoiceEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceEntry.swift; sourceTree = "<group>"; };
+		0000000000000000000000F0 /* Language.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Language.swift; sourceTree = "<group>"; };
+		000000000000000000000060 /* FarmDesign.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FarmDesign.swift; sourceTree = "<group>"; };
+		000000000000000000000014 /* API.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = API.swift; sourceTree = "<group>"; };
+		000000000000000000000015 /* AgriOptimaApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgriOptimaApp.swift; sourceTree = "<group>"; };
+		000000000000000000000016 /* PredictionScreens.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PredictionScreens.swift; sourceTree = "<group>"; };
+		000000000000000000000017 /* WorkspaceScreens.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkspaceScreens.swift; sourceTree = "<group>"; };
+		000000000000000000000018 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		000000000000000000000019 /* Districts.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Districts.json; sourceTree = "<group>"; };
+		00000000000000000000001A /* Info-Debug.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Info-Debug.plist"; sourceTree = "<group>"; };
+		00000000000000000000001B /* CropPhotos.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = CropPhotos.json; sourceTree = "<group>"; };
+		00000000000000000000001C /* Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Release.xcconfig; sourceTree = "<group>"; };
+		00000000000000000000001D /* AgriOptima.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; path = AgriOptima.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		00000000000000000000001E /* Info-Release.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Info-Release.plist"; sourceTree = "<group>"; };
+		00000000000000000000001F /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		000000000000000000000020 /* Report.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Report.swift; sourceTree = "<group>"; };
+		000000000000000000000021 /* ReportTranslations.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = ReportTranslations.json; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		000000000000000000000009 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		000000000000000000000004 = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000005 /* AgriOptima */,
+				00000000000000000000001C /* Release.xcconfig */,
+				000000000000000000000006 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		000000000000000000000005 /* AgriOptima */ = {
+			isa = PBXGroup;
+			children = (
+				0000000000000000000000F0 /* Language.swift */,
+				0000000000000000000000F2 /* VoiceEntry.swift */,
+				0000000000000000000000F4 /* Localizable.xcstrings */,
+				000000000000000000000060 /* FarmDesign.swift */,
+				000000000000000000000014 /* API.swift */,
+				000000000000000000000015 /* AgriOptimaApp.swift */,
+				000000000000000000000016 /* PredictionScreens.swift */,
+				000000000000000000000017 /* WorkspaceScreens.swift */,
+				000000000000000000000018 /* Assets.xcassets */,
+				000000000000000000000019 /* Districts.json */,
+				00000000000000000000001B /* CropPhotos.json */,
+				00000000000000000000001E /* Info-Release.plist */,
+				00000000000000000000001F /* PrivacyInfo.xcprivacy */,
+				000000000000000000000020 /* Report.swift */,
+				000000000000000000000021 /* ReportTranslations.json */,
+				00000000000000000000001A /* Info-Debug.plist */,
+			);
+			path = AgriOptima;
+			sourceTree = "<group>";
+		};
+		000000000000000000000006 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				00000000000000000000001D /* AgriOptima.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		000000000000000000000002 /* AgriOptima */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 00000000000000000000000B /* Build configuration list for PBXNativeTarget "AgriOptima" */;
+			buildPhases = (
+				000000000000000000000007 /* Sources */,
+				000000000000000000000009 /* Frameworks */,
+				000000000000000000000008 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = AgriOptima;
+			productName = AgriOptima;
+			productReference = 00000000000000000000001D /* AgriOptima.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		000000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastUpgradeCheck = 2720;
+			};
+			buildConfigurationList = 00000000000000000000000A /* Build configuration list for PBXProject "AgriOptima" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				hi,
+				pa,
+				Base,
+			);
+			mainGroup = 000000000000000000000004;
+			productRefGroup = 000000000000000000000006 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				000000000000000000000002 /* AgriOptima */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		000000000000000000000008 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				00000000000000000000002C /* Assets.xcassets in Resources */,
+				00000000000000000000002F /* CropPhotos.json in Resources */,
+				000000000000000000000033 /* PrivacyInfo.xcprivacy in Resources */,
+				0000000000000000000000F5 /* Localizable.xcstrings in Resources */,
+				000000000000000000000035 /* ReportTranslations.json in Resources */,
+				00000000000000000000002D /* Districts.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		000000000000000000000007 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0000000000000000000000F1 /* Language.swift in Sources */,
+				0000000000000000000000F3 /* VoiceEntry.swift in Sources */,
+				000000000000000000000061 /* FarmDesign.swift in Sources */,
+				000000000000000000000028 /* API.swift in Sources */,
+				000000000000000000000029 /* AgriOptimaApp.swift in Sources */,
+				00000000000000000000002A /* PredictionScreens.swift in Sources */,
+				000000000000000000000034 /* Report.swift in Sources */,
+				00000000000000000000002B /* WorkspaceScreens.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		000000000000000000000065 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		000000000000000000000066 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		00000000000000000000006F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 2SPSHGX7WL;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "AgriOptima/Info-Debug.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = AgriOptima;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.agrioptima.mobile;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		000000000000000000000070 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 00000000000000000000001C /* Release.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 2SPSHGX7WL;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "AgriOptima/Info-Release.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = AgriOptima;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.agrioptima.mobile;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		00000000000000000000000A /* Build configuration list for PBXProject "AgriOptima" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				000000000000000000000065 /* Debug */,
+				000000000000000000000066 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		00000000000000000000000B /* Build configuration list for PBXNativeTarget "AgriOptima" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				00000000000000000000006F /* Debug */,
+				000000000000000000000070 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 000000000000000000000001 /* Project object */;
+}

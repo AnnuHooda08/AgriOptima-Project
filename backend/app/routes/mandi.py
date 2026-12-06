@@ -1,6 +1,10 @@
+from typing import Literal
+
+import requests
 from fastapi import APIRouter, HTTPException
 from app.schemas.mandi import MandiAnalysisRequest, MandiAnalysisResponse
 from app.services.mandi_service import mandi_service
+from app.services.live_mandi import MandiObservation, latest_mandi_prices
 
 router = APIRouter()
 
@@ -29,3 +33,10 @@ def forecast_options(): return market_options()
 def forecast(req:ForecastRequest):
     try: return predict_market(req.crop,req.state)
     except ValueError as error: raise HTTPException(422,str(error))
+
+@router.get("/market-live", response_model=list[MandiObservation])
+def live_market(state: Literal["Haryana", "Punjab"]):
+    try:
+        return latest_mandi_prices(state)
+    except (requests.RequestException, ValueError) as error:
+        raise HTTPException(503, "Reported mandi prices are temporarily unavailable.") from error

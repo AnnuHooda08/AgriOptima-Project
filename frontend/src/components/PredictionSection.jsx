@@ -101,6 +101,14 @@ export function PredictionResult({ kind, result, state }) {
 
   const value = market ? "₹" + result.predicted_price.toLocaleString("en-IN") : result.loss_percentage + "%";
   const unit = t(market ? "per quintal" : "estimated loss");
+  const speechNumber = new Intl.NumberFormat("en-IN", { useGrouping: false, maximumFractionDigits: 3 });
+  const spoken = market
+    ? t("Estimated mandi price for {{crop}} in {{region}} is {{price}} rupees per quintal.", {
+        crop: name(result.crop), region: regionLabel(state), price: speechNumber.format(result.predicted_price),
+      })
+    : t("For {{crop}} in {{region}}, the estimated loss is {{loss}} kilograms out of 100 kilograms harvested.", {
+        crop: name(result.crop), region: regionLabel(state), loss: speechNumber.format(result.loss_percentage),
+      });
   const recordedPrices = (result?.history ?? []).map(entry => entry.price).filter(Number.isFinite);
 
   return (
@@ -108,9 +116,9 @@ export function PredictionResult({ kind, result, state }) {
       <div className="prediction-result-overview">
         <div>
           <h2>{name(result.crop)} · {regionLabel(state)}</h2>
-          <p className="metric-value">{value} <small>{unit}</small></p>
+          <p className={market ? "metric-value mandi-price-reveal" : "metric-value"}>{value} <small>{unit}</small></p>
           <p><LocalizedText text={result.source} /></p>
-          <ListenButton text={`${name(result.crop)}. ${value} ${unit}`} />
+          <ListenButton text={spoken} />
         </div>
         <CropPhoto key={result.crop} crop={result.crop} />
       </div>

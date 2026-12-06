@@ -1,0 +1,2630 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "%@ t/ha · %@ tonnes total": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ टन/हेक्टेयर · कुल %@ टन"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ਟਨ/ਹੈਕਟੇਅਰ · ਕੁੱਲ %@ ਟਨ"
+          }
+        }
+      }
+    },
+    "%@%% estimated loss": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@%% नुकसान का अनुमान"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@%% ਨੁਕਸਾਨ ਦਾ ਅੰਦਾਜ਼ਾ"
+          }
+        }
+      }
+    },
+    "%@%% humidity": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "नमी %@%%"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਨਮੀ %@%%"
+          }
+        }
+      }
+    },
+    "%@%% rain": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बारिश की संभावना %@%%"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਵਰਖਾ ਦੀ ਸੰਭਾਵਨਾ %@%%"
+          }
+        }
+      }
+    },
+    "Account": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "खाता"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਖਾਤਾ"
+          }
+        }
+      }
+    },
+    "Account status is unavailable. Check your connection.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "खाते की स्थिति उपलब्ध नहीं है। कनेक्शन जाँचें।"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਖਾਤੇ ਦੀ ਸਥਿਤੀ ਉਪਲਬਧ ਨਹੀਂ ਹੈ। ਕਨੈਕਸ਼ਨ ਚੈੱਕ ਕਰੋ।"
+          }
+        }
+      }
+    },
+    "AgriOptima server address": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AgriOptima सर्वर का पता"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AgriOptima ਸਰਵਰ ਦਾ ਪਤਾ"
+          }
+        }
+      }
+    },
+    "All tools": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सभी उपकरण"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਸਾਰੇ ਸੰਦ"
+          }
+        }
+      }
+    },
+    "Area (ha)": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "क्षेत्रफल (हेक्टेयर)"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਰਕਬਾ (ਹੈਕਟੇਅਰ)"
+          }
+        }
+      }
+    },
+    "Area (hectares)": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "क्षेत्रफल (हेक्टेयर)"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਰਕਬਾ (ਹੈਕਟੇਅਰ)"
+          }
+        }
+      }
+    },
+    "Cancel": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "रद्द करें"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਰੱਦ ਕਰੋ"
+          }
+        }
+      }
+    },
+    "Change forecast district": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मौसम के लिए ज़िला बदलें"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਮੌਸਮ ਲਈ ਜ਼ਿਲ੍ਹਾ ਬਦਲੋ"
+          }
+        }
+      }
+    },
+    "Change the growing season’s rainfall and rerun the crop model.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बुवाई के मौसम की बारिश बदलें और दोबारा अनुमान लगाएँ।"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਬਿਜਾਈ ਦੇ ਮੌਸਮ ਦੀ ਵਰਖਾ ਬਦਲੋ ਅਤੇ ਮੁੜ ਅੰਦਾਜ਼ਾ ਲਾਓ।"
+          }
+        }
+      }
+    },
+    "Check price forecasts": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "भाव का अनुमान देखें"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਭਾਅ ਦਾ ਅੰਦਾਜ਼ਾ ਵੇਖੋ"
+          }
+        }
+      }
+    },
+    "Choose Hindi or Punjabi. When you tap Transcribe, the recording is sent to your AgriOptima server.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "हिन्दी या पंजाबी चुनें। बोली पहचानने के लिए रिकॉर्डिंग आपके AgriOptima सर्वर को भेजी जाएगी।"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਹਿੰਦੀ ਜਾਂ ਪੰਜਾਬੀ ਚੁਣੋ। ਬੋਲੀ ਪਛਾਣਨ ਲਈ ਰਿਕਾਰਡਿੰਗ ਤੁਹਾਡੇ AgriOptima ਸਰਵਰ ਨੂੰ ਭੇਜੀ ਜਾਵੇਗੀ।"
+          }
+        }
+      }
+    },
+    "Choose a crop": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फसल चुनें"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਫ਼ਸਲ ਚੁਣੋ"
+          }
+        }
+      }
+    },
+    "Clear": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "साफ़"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਸਾਫ਼"
+          }
+        }
+      }
+    },
+    "Climate": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मौसम"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਮੌਸਮ"
+          }
+        }
+      }
+    },
+    "Cloudy": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बादल"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਬੱਦਲਵਾਈ"
+          }
+        }
+      }
+    },
+    "Compare crops for this season": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इस मौसम की फसलों की तुलना"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਇਸ ਮੌਸਮ ਦੀਆਂ ਫ਼ਸਲਾਂ ਦੀ ਤੁਲਨਾ"
+          }
+        }
+      }
+    },
+    "Compare other crops": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "दूसरी फसलों से तुलना करें"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਹੋਰ ਫ਼ਸਲਾਂ ਨਾਲ ਤੁਲਨਾ ਕਰੋ"
+          }
+        }
+      }
+    },
+    "Compare rainfall": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बारिश की तुलना करें"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਵਰਖਾ ਦੀ ਤੁਲਨਾ ਕਰੋ"
+          }
+        }
+      }
+    },
+    "Comparing…": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "तुलना हो रही है…"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਤੁਲਨਾ ਹੋ ਰਹੀ ਹੈ…"
+          }
+        }
+      }
+    },
+    "Continue": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आगे बढ़ें"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਅੱਗੇ ਵਧੋ"
+          }
+        }
+      }
+    },
+    "Create an account": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "खाता बनाएँ"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਖਾਤਾ ਬਣਾਓ"
+          }
+        }
+      }
+    },
+    "Crop": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फसल"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਫ਼ਸਲ"
+          }
+        }
+      }
+    },
+    "Crop suitability": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "खेत के लिए सही फसल"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਖੇਤ ਲਈ ਢੁੱਕਵੀਂ ਫ਼ਸਲ"
+          }
+        }
+      }
+    },
+    "Crop yield": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फसल की उपज"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਫ਼ਸਲ ਦਾ ਝਾੜ"
+          }
+        }
+      }
+    },
+    "Crop, district or tool": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फसल, ज़िला या उपकरण"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਫ਼ਸਲ, ਜ਼ਿਲ੍ਹਾ ਜਾਂ ਸੰਦ"
+          }
+        }
+      }
+    },
+    "Cultivated area": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "खेती का क्षेत्रफल"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਕਾਸ਼ਤ ਹੇਠ ਰਕਬਾ"
+          }
+        }
+      }
+    },
+    "Current conditions": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अभी का मौसम"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਮੌਜੂਦਾ ਮੌਸਮ"
+          }
+        }
+      }
+    },
+    "Display name": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "दिखाने का नाम"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਦਿਖਾਉਣ ਵਾਲਾ ਨਾਂ"
+          }
+        }
+      }
+    },
+    "District": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ज़िला"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਜ਼ਿਲ੍ਹਾ"
+          }
+        }
+      }
+    },
+    "District weather": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ज़िले का मौसम"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਜ਼ਿਲ੍ਹੇ ਦਾ ਮੌਸਮ"
+          }
+        }
+      }
+    },
+    "Done": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "हो गया"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਹੋ ਗਿਆ"
+          }
+        }
+      }
+    },
+    "Drier": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कम बारिश"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਘੱਟ ਵਰਖਾ"
+          }
+        }
+      }
+    },
+    "Edit profile": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "प्रोफ़ाइल बदलें"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਪ੍ਰੋਫ਼ਾਈਲ ਬਦਲੋ"
+          }
+        }
+      }
+    },
+    "Email address": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ईमेल पता"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਈਮੇਲ ਪਤਾ"
+          }
+        }
+      }
+    },
+    "Enter N, P and K on the model dataset’s scale. Check the units on your soil report.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मिट्टी की रिपोर्ट की इकाइयाँ जाँचें और मॉडल के पैमाने में N, P और K भरें।"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਮਿੱਟੀ ਦੀ ਰਿਪੋਰਟ ਦੀਆਂ ਇਕਾਈਆਂ ਚੈੱਕ ਕਰੋ ਅਤੇ ਮਾਡਲ ਦੇ ਪੈਮਾਨੇ ਅਨੁਸਾਰ N, P ਅਤੇ K ਭਰੋ।"
+          }
+        }
+      }
+    },
+    "Enter the number you heard.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सुनी गई संख्या लिखें।"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਸੁਣੀ ਗਿਣਤੀ ਲਿਖੋ।"
+          }
+        }
+      }
+    },
+    "Enter total rainfall for the growing season and typical seasonal temperature and humidity.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पूरे बुवाई मौसम की कुल बारिश, सामान्य तापमान और नमी भरें।"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਪੂਰੇ ਬਿਜਾਈ ਮੌਸਮ ਦੀ ਕੁੱਲ ਵਰਖਾ, ਆਮ ਤਾਪਮਾਨ ਅਤੇ ਨਮੀ ਭਰੋ।"
+          }
+        }
+      }
+    },
+    "Estimate harvest loss": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "नुकसान का अनुमान लगाएँ"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਨੁਕਸਾਨ ਦਾ ਅੰਦਾਜ਼ਾ ਲਾਓ"
+          }
+        }
+      }
+    },
+    "Estimate the share of your harvest you could lose.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कटाई में संभावित नुकसान का अनुमान लगाएँ।"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਵਾਢੀ ਵਿੱਚ ਸੰਭਾਵੀ ਨੁਕਸਾਨ ਦਾ ਅੰਦਾਜ਼ਾ ਲਾਓ।"
+          }
+        }
+      }
+    },
+    "Estimate yield": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "उपज का अनुमान लगाएँ"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਝਾੜ ਦਾ ਅੰਦਾਜ਼ਾ ਲਾਓ"
+          }
+        }
+      }
+    },
+    "Estimate yield per hectare and total harvest.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "प्रति हेक्टेयर उपज और कुल कटाई का अनुमान लगाएँ।"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਪ੍ਰਤੀ ਹੈਕਟੇਅਰ ਝਾੜ ਅਤੇ ਕੁੱਲ ਵਾਢੀ ਦਾ ਅੰਦਾਜ਼ਾ ਲਾਓ।"
+          }
+        }
+      }
+    },
+    "Estimate your harvest": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कटाई का अनुमान लगाएँ"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਵਾਢੀ ਦਾ ਅੰਦਾਜ਼ਾ ਲਾਓ"
+          }
+        }
+      }
+    },
+    "Estimated loss": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "नुकसान का अनुमान"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਨੁਕਸਾਨ ਦਾ ਅੰਦਾਜ਼ਾ"
+          }
+        }
+      }
+    },
+    "Estimated usable harvest": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "उपयोग योग्य कटाई का अनुमान"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਵਰਤਣਯੋਗ ਵਾਢੀ ਦਾ ਅੰਦਾਜ਼ਾ"
+          }
+        }
+      }
+    },
+    "Estimated yield": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अनुमानित उपज"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਅੰਦਾਜ਼ਨ ਝਾੜ"
+          }
+        }
+      }
+    },
+    "Farm tools": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "खेती के उपकरण"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਖੇਤੀ ਦੇ ਸੰਦ"
+          }
+        }
+      }
+    },
+    "Field": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "खेत"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਖੇਤ"
+          }
+        }
+      }
+    },
+    "Field details are saved on this device.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "खेत की जानकारी इस फ़ोन में सहेजी जाती है।"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਖੇਤ ਦੀ ਜਾਣਕਾਰੀ ਇਸ ਫ਼ੋਨ ਵਿੱਚ ਸੰਭਾਲੀ ਜਾਂਦੀ ਹੈ।"
+          }
+        }
+      }
+    },
+    "Field settings": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "खेत की जानकारी"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਖੇਤ ਦੀ ਜਾਣਕਾਰੀ"
+          }
+        }
+      }
+    },
+    "Field settings and result history are stored on this device.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "खेत की जानकारी और नतीजे इस फ़ोन में सहेजे जाते हैं।"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਖੇਤ ਦੀ ਜਾਣਕਾਰੀ ਅਤੇ ਨਤੀਜੇ ਇਸ ਫ਼ੋਨ ਵਿੱਚ ਸੰਭਾਲੇ ਜਾਂਦੇ ਹਨ।"
+          }
+        }
+      }
+    },
+    "Find crops suited to your soil and season.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अपनी मिट्टी और मौसम के लिए सही फसलें खोजें।"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਆਪਣੀ ਮਿੱਟੀ ਅਤੇ ਮੌਸਮ ਲਈ ਢੁੱਕਵੀਆਂ ਫ਼ਸਲਾਂ ਲੱਭੋ।"
+          }
+        }
+      }
+    },
+    "Find suitable crops": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सही फसलें खोजें"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਢੁੱਕਵੀਆਂ ਫ਼ਸਲਾਂ ਲੱਭੋ"
+          }
+        }
+      }
+    },
+    "Find what to plant": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "जानें क्या बोएँ"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਜਾਣੋ ਕੀ ਬੀਜਣਾ ਹੈ"
+          }
+        }
+      }
+    },
+    "Fog": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कोहरा"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਧੁੰਦ"
+          }
+        }
+      }
+    },
+    "For every 100 kg harvested": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "हर 100 किलो कटाई में"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਹਰ 100 ਕਿਲੋ ਵਾਢੀ ਵਿੱਚ"
+          }
+        }
+      }
+    },
+    "Forecast location": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मौसम का स्थान"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਮੌਸਮ ਦਾ ਸਥਾਨ"
+          }
+        }
+      }
+    },
+    "Forecast mandi price": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मंडी भाव का अनुमान लगाएँ"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਮੰਡੀ ਭਾਅ ਦਾ ਅੰਦਾਜ਼ਾ ਲਾਓ"
+          }
+        }
+      }
+    },
+    "Form step": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फ़ॉर्म का चरण"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਫਾਰਮ ਦਾ ਪੜਾਅ"
+          }
+        }
+      }
+    },
+    "Get a price forecast for your crop and state.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अपनी फसल और राज्य के लिए भाव का अनुमान देखें।"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਆਪਣੀ ਫ਼ਸਲ ਅਤੇ ਸੂਬੇ ਦਾ ਭਾਅ ਵੇਖੋ।"
+          }
+        }
+      }
+    },
+    "Growing season": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बुवाई का मौसम"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਬਿਜਾਈ ਦਾ ਮੌਸਮ"
+          }
+        }
+      }
+    },
+    "Growing-season climate": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बुवाई के मौसम का जलवायु डेटा"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਬਿਜਾਈ ਦੇ ਮੌਸਮ ਦੀ ਜਾਣਕਾਰੀ"
+          }
+        }
+      }
+    },
+    "Heard": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सुना गया"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਸੁਣਿਆ ਗਿਆ"
+          }
+        }
+      }
+    },
+    "History": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पिछले नतीजे"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਪਿਛਲੇ ਨਤੀਜੇ"
+          }
+        }
+      }
+    },
+    "Humidity (%)": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "नमी (%)"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਨਮੀ (%)"
+          }
+        }
+      }
+    },
+    "Kharif": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "खरीफ"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਖ਼ਰੀਫ਼"
+          }
+        }
+      }
+    },
+    "Language": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "भाषा"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਭਾਸ਼ਾ"
+          }
+        }
+      }
+    },
+    "Latest estimate": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सबसे नया अनुमान"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਸਭ ਤੋਂ ਨਵਾਂ ਅੰਦਾਜ਼ਾ"
+          }
+        }
+      }
+    },
+    "Listening…": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सुन रहे हैं…"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਸੁਣ ਰਹੇ ਹਾਂ…"
+          }
+        }
+      }
+    },
+    "Loading available crops…": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "उपलब्ध फसलें लोड हो रही हैं…"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਉਪਲਬਧ ਫ਼ਸਲਾਂ ਲੋਡ ਹੋ ਰਹੀਆਂ ਹਨ…"
+          }
+        }
+      }
+    },
+    "Loading district weather…": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मौसम की जानकारी आ रही है…"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਮੌਸਮ ਦੀ ਜਾਣਕਾਰੀ ਆ ਰਹੀ ਹੈ…"
+          }
+        }
+      }
+    },
+    "Location and growing season": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "स्थान और बुवाई का मौसम"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਥਾਂ ਅਤੇ ਬਿਜਾਈ ਦਾ ਮੌਸਮ"
+          }
+        }
+      }
+    },
+    "Mandi prices": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मंडी के भाव"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਮੰਡੀ ਦੇ ਭਾਅ"
+          }
+        }
+      }
+    },
+    "Measurement": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "माप"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਮਾਪ"
+          }
+        }
+      }
+    },
+    "Microphone access is needed. You can allow it in Settings or type the value.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "माइक्रोफ़ोन की अनुमति दें या मान लिखें।"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ ਜਾਂ ਮਾਪ ਲਿਖੋ।"
+          }
+        }
+      }
+    },
+    "Model estimate, not a guarantee": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मॉडल से निकला अनुमान"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਮਾਡਲ ਤੋਂ ਨਿਕਲਿਆ ਅੰਦਾਜ਼ਾ"
+          }
+        }
+      }
+    },
+    "Nitrogen": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "नाइट्रोजन"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਨਾਈਟ੍ਰੋਜਨ"
+          }
+        }
+      }
+    },
+    "Nitrogen (N)": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "नाइट्रोजन (N)"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਨਾਈਟ੍ਰੋਜਨ (N)"
+          }
+        }
+      }
+    },
+    "No estimates yet": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अभी कोई अनुमान नहीं"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਹਾਲੇ ਕੋਈ ਅੰਦਾਜ਼ਾ ਨਹੀਂ"
+          }
+        }
+      }
+    },
+    "No matching results": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कोई मिलता नतीजा नहीं"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਕੋਈ ਮੇਲ ਖਾਂਦਾ ਨਤੀਜਾ ਨਹੀਂ"
+          }
+        }
+      }
+    },
+    "No saved results": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कोई सहेजा नतीजा नहीं"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਕੋਈ ਸੰਭਾਲਿਆ ਨਤੀਜਾ ਨਹੀਂ"
+          }
+        }
+      }
+    },
+    "No speech was detected. Try saying one value clearly.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आवाज़ नहीं सुनी गई। एक मान साफ़-साफ़ बोलें।"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਆਵਾਜ਼ ਨਹੀਂ ਸੁਣੀ ਗਈ। ਇੱਕ ਮਾਪ ਸਾਫ਼-ਸਾਫ਼ ਬੋਲੋ।"
+          }
+        }
+      }
+    },
+    "Original": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मूल मान"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਅਸਲ ਮਾਪ"
+          }
+        }
+      }
+    },
+    "Password": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पासवर्ड"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਪਾਸਵਰਡ"
+          }
+        }
+      }
+    },
+    "Phosphorus": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फॉस्फोरस"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਫ਼ਾਸਫ਼ੋਰਸ"
+          }
+        }
+      }
+    },
+    "Phosphorus (P)": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फॉस्फोरस (P)"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਫਾਸਫੋਰਸ (P)"
+          }
+        }
+      }
+    },
+    "Photo by %@ · %@": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फ़ोटो: %@ · %@"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਤਸਵੀਰ: %@ · %@"
+          }
+        }
+      }
+    },
+    "Plan your next crop": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अपनी अगली फसल चुनें"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਆਪਣੀ ਅਗਲੀ ਫ਼ਸਲ ਚੁਣੋ"
+          }
+        }
+      }
+    },
+    "Post-harvest loss": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कटाई के बाद नुकसान"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਵਾਢੀ ਤੋਂ ਬਾਅਦ ਨੁਕਸਾਨ"
+          }
+        }
+      }
+    },
+    "Potassium": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पोटैशियम"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਪੋਟਾਸ਼ੀਅਮ"
+          }
+        }
+      }
+    },
+    "Potassium (K)": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पोटैशियम (K)"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਪੋਟਾਸ਼ੀਅਮ (K)"
+          }
+        }
+      }
+    },
+    "Preview report": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "रिपोर्ट देखें"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਰਿਪੋਰਟ ਵੇਖੋ"
+          }
+        }
+      }
+    },
+    "Profile": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "प्रोफ़ाइल"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਪ੍ਰੋਫ਼ਾਈਲ"
+          }
+        }
+      }
+    },
+    "Rabi": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "रबी"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਹਾੜ੍ਹੀ"
+          }
+        }
+      }
+    },
+    "Rain": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बारिश"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਵਰਖਾ"
+          }
+        }
+      }
+    },
+    "Rainfall": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बारिश"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਮੀਂਹ"
+          }
+        }
+      }
+    },
+    "Rainfall (mm)": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बारिश (मिमी)"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਵਰਖਾ (ਮਿ.ਮੀ.)"
+          }
+        }
+      }
+    },
+    "Rainfall what-if": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बारिश बदलने पर क्या होगा?"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਵਰਖਾ ਬਦਲੇ ਤਾਂ ਕੀ ਹੋਵੇਗਾ?"
+          }
+        }
+      }
+    },
+    "Recent": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "हाल के"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਹਾਲੀਆ"
+          }
+        }
+      }
+    },
+    "Recommended crop for this field and growing season.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इस खेत और बुवाई के मौसम के लिए सुझाई गई फसल।"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਇਸ ਖੇਤ ਅਤੇ ਬਿਜਾਈ ਦੇ ਮੌਸਮ ਲਈ ਸੁਝਾਈ ਫ਼ਸਲ।"
+          }
+        }
+      }
+    },
+    "Record again": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फिर रिकॉर्ड करें"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਮੁੜ ਰਿਕਾਰਡ ਕਰੋ"
+          }
+        }
+      }
+    },
+    "Recording ready": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "रिकॉर्डिंग तैयार है"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਰਿਕਾਰਡਿੰਗ ਤਿਆਰ ਹੈ"
+          }
+        }
+      }
+    },
+    "Reload crops": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फसलें फिर लोड करें"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਫ਼ਸਲਾਂ ਮੁੜ ਲੋਡ ਕਰੋ"
+          }
+        }
+      }
+    },
+    "Report language": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "रिपोर्ट की भाषा"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਰਿਪੋਰਟ ਦੀ ਭਾਸ਼ਾ"
+          }
+        }
+      }
+    },
+    "Result": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "नतीजा"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਨਤੀਜਾ"
+          }
+        }
+      }
+    },
+    "Result unavailable": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "नतीजा उपलब्ध नहीं है"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਨਤੀਜਾ ਉਪਲਬਧ ਨਹੀਂ ਹੈ"
+          }
+        }
+      }
+    },
+    "Run a farm tool to add an estimate here.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "यहाँ अनुमान जोड़ने के लिए कोई उपकरण चलाएँ।"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਇੱਥੇ ਅੰਦਾਜ਼ਾ ਜੋੜਨ ਲਈ ਕੋਈ ਸੰਦ ਵਰਤੋ।"
+          }
+        }
+      }
+    },
+    "Running estimate…": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अनुमान लगाया जा रहा है…"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਅੰਦਾਜ਼ਾ ਲਾਇਆ ਜਾ ਰਿਹਾ ਹੈ…"
+          }
+        }
+      }
+    },
+    "Save": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सहेजें"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਸੰਭਾਲੋ"
+          }
+        }
+      }
+    },
+    "Save result": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "नतीजा सहेजें"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਨਤੀਜਾ ਸੰਭਾਲੋ"
+          }
+        }
+      }
+    },
+    "Save server": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सर्वर सहेजें"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਸਰਵਰ ਸੰਭਾਲੋ"
+          }
+        }
+      }
+    },
+    "Saved": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सहेजे हुए"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਸੰਭਾਲੇ ਹੋਏ"
+          }
+        }
+      }
+    },
+    "Say one number, then check the value before using it.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "एक संख्या बोलें और भरने से पहले मान जाँच लें।"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਇੱਕ ਗਿਣਤੀ ਬੋਲੋ ਅਤੇ ਵਰਤਣ ਤੋਂ ਪਹਿਲਾਂ ਮਾਪ ਚੈੱਕ ਕਰੋ।"
+          }
+        }
+      }
+    },
+    "Scenario rainfall": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "तुलना के लिए बारिश"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਤੁਲਨਾ ਲਈ ਵਰਖਾ"
+          }
+        }
+      }
+    },
+    "Search crops": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फसलें खोजें"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਫ਼ਸਲਾਂ ਲੱਭੋ"
+          }
+        }
+      }
+    },
+    "Seasonal rainfall": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मौसम की बारिश"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਮੌਸਮ ਦੀ ਵਰਖਾ"
+          }
+        }
+      }
+    },
+    "Selected": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "चुना गया"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਚੁਣਿਆ ਗਿਆ"
+          }
+        }
+      }
+    },
+    "Server connection": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सर्वर कनेक्शन"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਸਰਵਰ ਕਨੈਕਸ਼ਨ"
+          }
+        }
+      }
+    },
+    "Set the AgriOptima server in Profile → Server connection.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "प्रोफ़ाइल → सर्वर कनेक्शन में AgriOptima सर्वर भरें।"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਪ੍ਰੋਫ਼ਾਈਲ → ਸਰਵਰ ਕਨੈਕਸ਼ਨ ਵਿੱਚ AgriOptima ਸਰਵਰ ਭਰੋ।"
+          }
+        }
+      }
+    },
+    "Share PDF": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PDF साझा करें"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PDF ਸਾਂਝਾ ਕਰੋ"
+          }
+        }
+      }
+    },
+    "Show results": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "नतीजे दिखाएँ"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਨਤੀਜੇ ਵਿਖਾਓ"
+          }
+        }
+      }
+    },
+    "Sign in": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "साइन इन करें"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਸਾਈਨ ਇਨ ਕਰੋ"
+          }
+        }
+      }
+    },
+    "Sign out": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "साइन आउट करें"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਸਾਈਨ ਆਊਟ ਕਰੋ"
+          }
+        }
+      }
+    },
+    "Snow": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बर्फ़बारी"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਬਰਫ਼ਬਾਰੀ"
+          }
+        }
+      }
+    },
+    "Soil": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मिट्टी"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਮਿੱਟੀ"
+          }
+        }
+      }
+    },
+    "Soil measurements": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मिट्टी के माप"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਮਿੱਟੀ ਦੇ ਮਾਪ"
+          }
+        }
+      }
+    },
+    "Soil pH": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मिट्टी का pH"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਮਿੱਟੀ ਦਾ pH"
+          }
+        }
+      }
+    },
+    "Speech language": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बोलने की भाषा"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਬੋਲਣ ਦੀ ਭਾਸ਼ਾ"
+          }
+        }
+      }
+    },
+    "Start recording": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "रिकॉर्डिंग शुरू करें"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਰਿਕਾਰਡਿੰਗ ਸ਼ੁਰੂ ਕਰੋ"
+          }
+        }
+      }
+    },
+    "State": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "राज्य"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਸੂਬਾ"
+          }
+        }
+      }
+    },
+    "Step": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "चरण"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਪੜਾਅ"
+          }
+        }
+      }
+    },
+    "Step %lld of 3": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "चरण %lld / 3"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਪੜਾਅ %lld / 3"
+          }
+        }
+      }
+    },
+    "Stop recording": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "रिकॉर्डिंग रोकें"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਰਿਕਾਰਡਿੰਗ ਰੋਕੋ"
+          }
+        }
+      }
+    },
+    "Temperature": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "तापमान"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਤਾਪਮਾਨ"
+          }
+        }
+      }
+    },
+    "Temperature (°C)": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "तापमान (°C)"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਤਾਪਮਾਨ (°C)"
+          }
+        }
+      }
+    },
+    "The recorder could not start.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "रिकॉर्डिंग शुरू नहीं हो सकी।"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਰਿਕਾਰਡਿੰਗ ਸ਼ੁਰੂ ਨਹੀਂ ਹੋ ਸਕੀ।"
+          }
+        }
+      }
+    },
+    "This also sets the district for your next field estimate.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "यह ज़िला आपके अगले खेत के अनुमान में भी इस्तेमाल होगा।"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਇਹ ਜ਼ਿਲ੍ਹਾ ਖੇਤ ਦੇ ਅਗਲੇ ਅੰਦਾਜ਼ੇ ਲਈ ਵੀ ਵਰਤਿਆ ਜਾਵੇਗਾ।"
+          }
+        }
+      }
+    },
+    "Thunderstorms": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "गरज के साथ बारिश"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਗਰਜ ਨਾਲ ਵਰਖਾ"
+          }
+        }
+      }
+    },
+    "Today": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आज"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਅੱਜ"
+          }
+        }
+      }
+    },
+    "Tomorrow": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कल"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਕੱਲ੍ਹ"
+          }
+        }
+      }
+    },
+    "Tool": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "उपकरण"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਸੰਦ"
+          }
+        }
+      }
+    },
+    "Tools": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "उपकरण"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਸੰਦ"
+          }
+        }
+      }
+    },
+    "Total harvest": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कुल कटाई"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਕੁੱਲ ਵਾਢੀ"
+          }
+        }
+      }
+    },
+    "Transcribe": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बोली पहचानें"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਬੋਲੀ ਪਛਾਣੋ"
+          }
+        }
+      }
+    },
+    "Transcribing…": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बोली पहचानी जा रही है…"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਬੋਲੀ ਪਛਾਣੀ ਜਾ ਰਹੀ ਹੈ…"
+          }
+        }
+      }
+    },
+    "Try again": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फिर कोशिश करें"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ"
+          }
+        }
+      }
+    },
+    "Unsave": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सहेजे हुए से हटाएँ"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਸੰਭਾਲੇ ਹੋਏ ਤੋਂ ਹਟਾਓ"
+          }
+        }
+      }
+    },
+    "Upcoming forecast": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आने वाले दिनों का मौसम"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਆਉਣ ਵਾਲੇ ਦਿਨਾਂ ਦਾ ਮੌਸਮ"
+          }
+        }
+      }
+    },
+    "Use at least 8 characters.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कम से कम 8 अक्षर इस्तेमाल करें।"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਘੱਟੋ-ਘੱਟ 8 ਅੱਖਰ ਵਰਤੋ।"
+          }
+        }
+      }
+    },
+    "Use value": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मान भरें"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਮਾਪ ਭਰੋ"
+          }
+        }
+      }
+    },
+    "Voice entry": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बोलकर भरें"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਬੋਲ ਕੇ ਭਰੋ"
+          }
+        }
+      }
+    },
+    "Voice entry is busy. Try again in a moment.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आवाज़ से भरना अभी व्यस्त है। थोड़ी देर में फिर कोशिश करें।"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਬੋਲ ਕੇ ਭਰਨ ਦੀ ਸੇਵਾ ਰੁੱਝੀ ਹੈ। ਥੋੜ੍ਹੀ ਦੇਰ ਬਾਅਦ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ।"
+          }
+        }
+      }
+    },
+    "Voice entry is unavailable. You can still type the value.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आवाज़ से भरना अभी उपलब्ध नहीं है। आप मान लिख सकते हैं।"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਬੋਲ ਕੇ ਭਰਨਾ ਹਾਲੇ ਉਪਲਬਧ ਨਹੀਂ ਹੈ। ਤੁਸੀਂ ਮਾਪ ਲਿਖ ਸਕਦੇ ਹੋ।"
+          }
+        }
+      }
+    },
+    "Weather": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मौसम"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਮੌਸਮ"
+          }
+        }
+      }
+    },
+    "Weather data from Open-Meteo.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मौसम की जानकारी Open-Meteo से।"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਮੌਸਮ ਦੀ ਜਾਣਕਾਰੀ Open-Meteo ਤੋਂ।"
+          }
+        }
+      }
+    },
+    "Wetter": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ज़्यादा बारिश"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਵੱਧ ਵਰਖਾ"
+          }
+        }
+      }
+    },
+    "What-if": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बदला हुआ मान"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਬਦਲਿਆ ਮਾਪ"
+          }
+        }
+      }
+    },
+    "Whole Year is a historical reporting category. Choose Kharif or Rabi for a planting plan.": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पूरा साल पुराने रिकॉर्ड की श्रेणी है। बुवाई के लिए खरीफ या रबी चुनें।"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਸਾਰਾ ਸਾਲ ਪੁਰਾਣੇ ਰਿਕਾਰਡ ਦੀ ਸ਼੍ਰੇਣੀ ਹੈ। ਬਿਜਾਈ ਲਈ ਖ਼ਰੀਫ਼ ਜਾਂ ਹਾੜ੍ਹੀ ਚੁਣੋ।"
+          }
+        }
+      }
+    },
+    "Yield per hectare": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "प्रति हेक्टेयर उपज"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਪ੍ਰਤੀ ਹੈਕਟੇਅਰ ਝਾੜ"
+          }
+        }
+      }
+    },
+    "Your farm profile": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपके खेत की प्रोफ़ाइल"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਤੁਹਾਡੇ ਖੇਤ ਦੀ ਪ੍ਰੋਫ਼ਾਈਲ"
+          }
+        }
+      }
+    },
+    "₹%@ per quintal · %@": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "₹%@ प्रति क्विंटल · %@"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "₹%@ ਪ੍ਰਤੀ ਕੁਇੰਟਲ · %@"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

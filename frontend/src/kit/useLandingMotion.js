@@ -62,7 +62,11 @@ export function useLandingMotion(rootRef) {
         revealObserver = new IntersectionObserver(entries => {
           for (const entry of entries) {
             if (!entry.isIntersecting) continue;
+            if (entry.target.matches(".tool-directory > li")) {
+            entry.target.classList.add("directory-arrive");
+          } else {
             entry.target.classList.add("visible");
+          }
             revealObserver.unobserve(entry.target);
           }
         }, { threshold: 0.14, rootMargin: "0px 0px -35px 0px" });
@@ -71,6 +75,7 @@ export function useLandingMotion(rootRef) {
           element.style.setProperty("--reveal-delay", `${(index % 3) * 90}ms`);
           revealObserver.observe(element);
         });
+        root.querySelectorAll(".tool-directory > li:not(.directory-arrive)").forEach(element => revealObserver.observe(element));
         films.filter(entry => entry.visible).forEach(play);
       }
       updateScroll();

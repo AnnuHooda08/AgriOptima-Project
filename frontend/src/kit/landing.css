@@ -252,6 +252,4 @@ html:is(:lang(hi), :lang(pa)) .landing-page .welcome-heading span:last-child {
   .directory-card:hover { transform: translateY(-4px); }
   .directory-card:hover .directory-photo img { transform: scale(1.045); }
   .directory-card:is(:hover, :focus-visible) .directory-action svg { transform: translate(2px, -2px); }
-  .landing-page .opening-copy { animation: landing-in .55s ease-out both; }
-  @keyframes landing-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 }

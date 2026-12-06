@@ -3,7 +3,7 @@ import os
 from fastapi import Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.routes import auth, health, crop, yield_pred, mandi, plan, loss, translation, voice, weather
+from app.routes import auth, health, crop, yield_pred, mandi, plan, loss, translation, voice, weather, narration
 
 app = FastAPI(
     title="AgriOptima API",
@@ -35,6 +35,7 @@ for feature, tag in (
     (weather, "Weather"),
     (translation, "Translation"),
     (voice, "Voice entry"),
+    (narration, "Result narration"),
     (loss, "Post-Harvest Loss"),
     (crop, "Crop Suitability"),
     (yield_pred, "Crop Yield"),

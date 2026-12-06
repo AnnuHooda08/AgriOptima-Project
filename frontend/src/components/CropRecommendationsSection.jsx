@@ -74,7 +74,14 @@ export default function CropRecommendationsSection({
               ? "This suggestion uses your soil and weather details and crop records for this growing season."
               : "This suggestion uses the soil and weather details you entered.")}
           </p>
-          <ListenButton text={`${t(selectedPlan ? "Recommended crop" : "Suggested crop")}. ${name(primaryCrop)}. ${name(season)}.`} />
+          <ListenButton text={[
+            t("For your field in {{district}}, the suggested crop is {{crop}}.", {
+              district: name(district), crop: name(primaryCrop),
+            }),
+            t(selectedPlan
+              ? "This suggestion uses your soil and weather details and crop records for this growing season."
+              : "This suggestion uses the soil and weather details you entered."),
+          ].join(" ")} />
         </div>
         <CropPhoto key={primaryCrop} crop={primaryCrop} />
       </div>

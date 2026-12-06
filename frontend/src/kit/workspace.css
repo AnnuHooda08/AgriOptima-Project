@@ -443,3 +443,94 @@ html:is(:lang(hi), :lang(pa)) .workspace-page .tool-application { font-family: i
   .estimate-form .form-steps button > span svg { width: 13px; }
   .estimate-form .estimate-submit { width: 100%; }
 }
+
+.result-surface .result-listen-slow { margin-inline-start: 6px; }
+
+.live-mandi {
+  margin-bottom: 20px;
+  padding: clamp(14px, 3vw, 26px);
+  background: #fcfcf7;
+  border: 1px solid #d8dfd1;
+  border-radius: 16px;
+}
+
+.live-mandi-heading, .live-mandi-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+
+.live-mandi-heading h2 { margin: 0; }
+.live-mandi-heading p { margin: 6px 0 0; }
+.live-mandi-footer { margin-top: 14px; }
+.live-mandi-filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-block: 16px; }
+.live-mandi-filters label { display: grid; gap: 5px; min-width: 0; font-weight: 650; }
+.live-mandi-filters select { width: 100%; min-height: 44px; padding: 7px; border: 1px solid #b9c9b8; border-radius: 8px; background: #fff; color: inherit; font: inherit; }
+.live-mandi-table { overflow-x: auto; }
+.live-mandi-table table { width: 100%; min-width: 580px; border-collapse: collapse; text-align: start; }
+.live-mandi-table :is(th, td) { padding: 9px 10px; text-align: start; border-bottom: 1px solid #e0e6db; }
+.live-mandi-table thead { background: #e9f0e5; }
+.live-mandi-table td:nth-last-child(-n + 3) { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.live-mandi-table small { display: block; font-weight: 400; color: #435849; }
+
+@media (max-width: 480px) {
+  .live-mandi-filters { grid-template-columns: 1fr; }
+}
+
+/* Mandi board */
+.live-mandi {
+  padding: 0;
+  overflow: hidden;
+  border-radius: 22px;
+  box-shadow: 0 12px 36px #253c2a0b;
+}
+.live-mandi-heading {
+  padding: clamp(20px, 3vw, 32px);
+  background: linear-gradient(115deg, #203d30, #385845);
+  color: #fffaf0;
+}
+.live-mandi-heading h2 { font-size: clamp(1.45rem, 3vw, 2rem); font-weight: 650; letter-spacing: -.025em; }
+.live-mandi-heading p { color: #e2e9dc; max-width: 55ch; font-size: .94rem; line-height: 1.6; }
+.live-mandi-heading .btn { background: #f5efdc; color: #253d2f; border-color: transparent; flex-shrink: 0; }
+.live-mandi-filters { padding: 20px clamp(18px, 3vw, 32px); margin: 0; background: #eff2e8; gap: 16px; border-bottom: 1px solid #d9e1d3; }
+.live-mandi-filters label { color: #435843; font-size: .85rem; gap: 8px; }
+.live-mandi-filters select { min-height: 48px; border-color: #d0dac8; border-radius: 10px; font-size: 1rem; font-weight: 500; }
+.live-mandi-table { margin: 8px clamp(12px, 2vw, 24px) 0; border-radius: 12px; }
+.live-mandi-table table { min-width: 680px; }
+.live-mandi-table thead { background: transparent; color: #596654; font-size: .8rem; }
+.live-mandi-table :is(th, td) { padding: 16px 12px; vertical-align: middle; }
+.live-mandi-table tbody th { font-size: .95rem; color: #2d4133; font-weight: 650; }
+.live-mandi-table small { margin-top: 5px; font-size: .79rem; color: #64705f; }
+.live-mandi-table td strong { color: #254b35; background: #eaf1e2; display: inline-block; border-radius: 8px; padding: 8px 11px; font-size: 1.13rem; }
+.live-mandi-table td:nth-child(4) { font-size: .85rem; color: #5c6957; }
+.live-mandi-table time { font-size: .83rem; color: #5c6957; }
+.live-mandi-table tbody tr:hover { background: #f1f5eb; }
+.live-mandi-footer { padding: 16px clamp(18px, 3vw, 32px) 22px; margin: 0; }
+.live-mandi > [role="status"] { padding: 20px 28px; }
+.live-mandi-table:focus-visible, .live-mandi-filters select:focus-visible { outline: 3px solid #809e68; outline-offset: 2px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .live-mandi { animation: mandi-board-enter .45s ease-out backwards; }
+  .live-mandi-table tbody { animation: mandi-board-enter .35s ease-out backwards; }
+  .live-mandi-table tbody tr { transition: background-color .18s ease; }
+  .live-mandi-filters select { transition: border-color .2s ease, box-shadow .2s ease; }
+}
+@keyframes mandi-board-enter {
+  from { opacity: .6; translate: 0 10px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@media (max-width: 620px) {
+  .live-mandi-table table { min-width: 0; }
+  .live-mandi-table thead { display: none; }
+  .live-mandi-table tbody { display: grid; gap: 12px; padding: 6px 0; }
+  .live-mandi-table tr { display: grid; grid-template-columns: 1fr 1fr; padding: 12px; border: 1px solid #dde5d5; border-radius: 12px; background: #fff; gap: 6px; }
+  .live-mandi-table :is(th, td) { padding: 3px; border: 0; white-space: normal; }
+  .live-mandi-table tbody th { grid-column: 1 / -1; }
+  .live-mandi-table td:nth-child(3) { justify-self: end; align-self: center; }
+  .live-mandi-table td:nth-child(5) { text-align: end; }
+}
+@media (max-width: 620px) {
+  .live-mandi-table td[data-label]::before { content: attr(data-label); display: block; margin-bottom: 4px; color: #64705f; font-size: .73rem; font-weight: 500; }
+}

@@ -11,19 +11,20 @@ export default function HarvestLossVisual({ loss }) {
   return (
     <figure className="harvest-loss-visual">
       <figcaption>{t("Out of 100 kg harvested")}</figcaption>
+      <div className="harvest-bag-stage" key={loss}>
+        <div className="harvest-bag harvest-bag-full" aria-hidden="true">100 kg</div>
+        <div className="harvest-portion">
+          <div className="harvest-bag harvest-bag-kept" style={{ "--portion": kept / 100 }} aria-hidden="true" />
+          <p><strong>{kept} kg</strong> {t("estimated to remain")}</p>
+        </div>
+        <div className="harvest-portion">
+          <div className="harvest-bag harvest-bag-lost" style={{ "--portion": loss / 100 }} aria-hidden="true" />
+          <p><strong>{loss} kg</strong> {t("estimated loss")}</p>
+        </div>
+      </div>
       <div className="harvest-loss-bar" aria-hidden="true">
         <div className="harvest-kept" style={{ width: `${kept}%` }} />
         <div className="harvest-lost" style={{ width: `${loss}%` }} />
-      </div>
-      <div className="harvest-loss-legend">
-        <div>
-          <span className="harvest-kept" aria-hidden="true" />
-          <p><strong>{kept} kg</strong> {t("estimated to remain")}</p>
-        </div>
-        <div>
-          <span className="harvest-lost" aria-hidden="true" />
-          <p><strong>{loss} kg</strong> {t("estimated loss")}</p>
-        </div>
       </div>
     </figure>
   );

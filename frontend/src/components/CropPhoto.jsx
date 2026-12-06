@@ -31,6 +31,7 @@ export default function CropPhoto({ crop }) {
         alt={t("Photo of {{crop}}", { crop: name(crop) })}
         width="720"
         height="480"
+        onLoad={event => event.currentTarget.classList.add("crop-photo-loaded")}
         onError={() => setFailed(true)}
       />
       <figcaption>

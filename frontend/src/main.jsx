@@ -1,6 +1,7 @@
 import React, { useEffect } from "react";
 import ReactDOM from "react-dom/client";
 import "./language.css";
+import "./kit/screen-motion.css";
 import { AuthProvider, useAccount } from "./auth";
 import { LanguageProvider } from "./i18n";
 import { accountEntryUrl, homeUrl, loginUrl, savedPlansUrl, weatherUrl } from "./kit/paths";

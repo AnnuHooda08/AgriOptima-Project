@@ -1,0 +1,3 @@
+// Set to the deployed site origin before distributing the app.
+// Use $() between the slashes if you set this value in an xcconfig file.
+AGRI_SERVER_URL =

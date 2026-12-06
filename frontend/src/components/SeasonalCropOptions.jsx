@@ -16,7 +16,7 @@ export default function SeasonalCropOptions({ selectedPlan, alternativePlans }) 
         {plans.map((plan, index) => (
           <li key={plan.crop} className={index === 0 ? "seasonal-option-primary" : ""}>
             <div>
-              <strong>{name(plan.crop)}</strong>
+              <strong>#{index + 1} · {name(plan.crop)}</strong>
               {index === 0 && <span className="badge badge-success">{t("Recommended crop")}</span>}
             </div>
             <div className="seasonal-option-track" aria-hidden="true">

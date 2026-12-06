@@ -1,0 +1,103 @@
+.theme-mandi { --mandi-paper: #fbf6ec; --mandi-sand: #e2d6c2; --mandi-ink: #34312c; --mandi-clay: #a05d45; }
+.theme-mandi .workspace-hero { padding-top: 34px; padding-bottom: 28px; }
+.theme-mandi .workspace-hero h1 { color: #38342d; font-family: Georgia, serif; font-weight: 400; }
+.theme-mandi .live-mandi { border-color: var(--mandi-sand); background: #fffdf8; box-shadow: 0 12px 35px #5e412108; color: var(--mandi-ink); }
+.theme-mandi .live-mandi-heading { background: linear-gradient(115deg, #f2e6d4, #fcf8f0); color: var(--mandi-ink); border-bottom: 1px solid var(--mandi-sand); }
+.theme-mandi .live-mandi-heading h2 { font-family: Georgia, serif; font-weight: 400; font-size: clamp(1.65rem,3vw,2.3rem); }
+.theme-mandi .live-mandi-heading p { color: #6b6257; }
+.theme-mandi .live-mandi-heading .btn { background: #a05d45; color: #fffaf2; }
+.theme-mandi .live-mandi-filters { background: #faf5eb; border-color: var(--mandi-sand); }
+.theme-mandi .live-mandi-filters :is(label,select) { color: #51483d; }
+.theme-mandi .live-mandi-filters select { border-color: #d9cbb7; background: #fffdf8; }
+.theme-mandi .live-mandi-table td strong { background: #f6e8dc; color: #8a4a35; }
+.theme-mandi .live-mandi-table :is(th,td) { border-color: #eee4d6; }
+.theme-mandi .live-mandi-table tbody tr:hover { background: #faf2e6; }
+.theme-mandi .live-mandi-table small, .theme-mandi .live-mandi-table time { color: #796f62; }
+.theme-mandi .live-mandi-table tbody th { color: #38342f; }
+.mandi-ticker { display: flex; align-items: stretch; width: 100%; min-width: 0; background: #faf3e6; border-block: 1px solid #e2d6c2; color: #34312c; min-height: 60px; }
+.mandi-ticker-label { flex: none; display: flex; align-items: center; padding: 12px clamp(12px,2vw,28px); font-size: .87rem; font-weight: 700; color: #8b4d36; background: #f2e5d3; border-inline-end: 1px solid #e2d6c2; }
+.mandi-ticker-window { overflow: hidden; min-width: 0; flex: 1; display: flex; align-items: center; }
+.mandi-ticker-track { display: flex; width: max-content; animation: mandi-ticker-scroll var(--ticker-duration) linear infinite; }
+.mandi-ticker-group { flex: none; display: flex; align-items: center; }
+.mandi-ticker-entry { display: flex; flex: none; align-items: center; gap: 12px; padding: 0 24px; border-inline-end: 1px solid #d8c7ae; white-space: nowrap; font-size: .84rem; }
+.mandi-ticker-entry b { color: #92543c; font-variant-numeric: tabular-nums; }
+.mandi-ticker-entry time { color: #746a5c; font-size: .76rem; }
+.mandi-ticker > p { margin: auto 12px; padding-block: 10px; font-size: .85rem; }
+.mandi-ticker:hover .mandi-ticker-track, .mandi-ticker:focus-within .mandi-ticker-track { animation-play-state: paused; }
+.mandi-ticker :focus-visible { outline: 2px solid #a05d45; outline-offset: -3px; }
+@keyframes mandi-ticker-scroll { to { transform: translateX(-50%); } }
+@media (max-width: 620px) {
+  .mandi-ticker { min-height: 52px; }
+  .mandi-ticker-label { max-width: 94px; font-size: .76rem; padding: 8px 12px; }
+  .mandi-ticker-entry { gap: 9px; padding-inline: 18px; font-size: .79rem; }
+  .theme-mandi .live-mandi-table tr { background: #fffcf6; border-color: #e2d6c2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mandi-ticker-track { animation: none; transform: none; width: 100%; }
+  .mandi-ticker-window { overflow-x: auto; }
+}
+.theme-mandi .live-mandi .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 1px solid #dac9b3;
+  border-radius: 10px;
+  font: inherit;
+  font-size: .88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.theme-mandi .live-mandi .btn:disabled { opacity: .55; cursor: wait; }
+.theme-mandi .live-mandi-footer .btn { background: #f5eadb; color: #774630; }
+.theme-mandi .live-mandi > [role="status"] { color: #6b5542; }
+.theme-mandi .live-mandi-table { scrollbar-color: #bd977c #f6eddf; }
+
+
+.mandi-ticker {
+  background: #352d3d;
+  color: #f6efdf;
+  border-color: #514257;
+}
+.mandi-ticker-label {
+  background: #4b3852;
+  color: #f0cf93;
+  border-color: #6b5271;
+}
+.mandi-ticker-entry { border-color: #6b5870; }
+.mandi-ticker-entry b { color: #efca88; }
+.mandi-ticker-entry time { color: #d2c3cf; }
+.mandi-ticker :focus-visible { outline-color: #f0cf93; }
+@media (prefers-reduced-motion: reduce) {
+  .mandi-ticker-track { animation: none; transform: none; width: 100%; }
+  .mandi-ticker-window { overflow-x: auto; }
+  .mandi-ticker-copy { display: none; }
+}
+
+.theme-mandi .estimate-layout-short .estimate-form {
+  overflow: hidden;
+  padding: clamp(20px,4vw,36px);
+  border: 1px solid #dfcfba;
+  border-radius: 22px;
+  background: radial-gradient(ellipse at right top, #f0e0cc 0, transparent 65%), #fffcf5;
+  box-shadow: 0 12px 28px #5e412108;
+}
+.theme-mandi .estimate-heading { align-items: center; gap: 14px; }
+.theme-mandi .estimate-heading h2 { font-family: Georgia, serif; font-size: clamp(1.5rem,3vw,2rem); font-weight: 400; color: #41362c; }
+.theme-mandi .estimate-heading-icon { background: #eedac7; color: #955c41; border-radius: 12px; }
+.theme-mandi .workspace-instructions { color: #766453; max-width: 60ch; line-height: 1.65; }
+.theme-mandi .estimate-form .card { background: transparent; border: 0; padding: 0; box-shadow: none; }
+.theme-mandi .estimate-form .form-group { background: #fffdf7; border: 1px solid #e7daca; border-radius: 14px; padding: 18px; }
+.theme-mandi .estimate-form .form-label { color: #78533c; font-size: .85rem; font-weight: 650; }
+.theme-mandi .estimate-form .form-control { min-height: 52px; background: #f8f2e8; border: 1px solid #d9c7b0; border-radius: 10px; color: #42362c; }
+.theme-mandi .estimate-form .form-control:focus { border-color: #aa7958; box-shadow: 0 0 0 3px #aa795820; }
+.theme-mandi .prediction-form-actions { padding-top: 18px; border-top: 1px solid #e7daca; }
+.theme-mandi .estimate-form .estimate-submit { background: #8c503b; border-color: #8c503b; border-radius: 12px; min-height: 50px; padding-inline: 24px; color: #fffaf1; }
+@media (prefers-reduced-motion: no-preference) {
+ .theme-mandi .estimate-form .form-group { animation: metric-settle .35s ease-out backwards; }
+ .theme-mandi .estimate-form .form-group:nth-child(2) { animation-delay: .08s; }
+ .theme-mandi .estimate-submit { transition: background-color .2s ease, translate .2s ease; }
+ .theme-mandi .estimate-submit:hover { background: #75422f; translate: 0 -2px; }
+}

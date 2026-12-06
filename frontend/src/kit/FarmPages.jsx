@@ -62,7 +62,7 @@ export function SavedPlansPage() {
   }
 
   return (
-    <PageFrame currentPage="saved-plans">
+    <PageFrame currentPage="saved-plans" pageClass="saved-plans-page">
       <section className="utility-page section">
         <h1>{t("Saved plans")}</h1>
         <p>{t("Up to ten snapshots. Export a copy to keep it outside this browser.")}</p>

@@ -1,4 +1,5 @@
 import { useLanguage, useLocalizedValidation } from "../i18n";
+import { asset } from "../kit/paths";
 import React, { useRef, useState } from "react";
 import {
   ArrowLeft,
@@ -72,10 +73,12 @@ export default function FarmProfileSection({
   const { t, name } = useLanguage();
   const validation = useLocalizedValidation();
   const [step, setStep] = useState(0);
+  const [stepDirection, setStepDirection] = useState("forward");
   const heading = useRef(null);
 
   function goToStep(next) {
     if (next === step) return;
+    setStepDirection(next > step ? "forward" : "back");
     setStep(next);
     requestAnimationFrame(() => heading.current?.focus());
   }
@@ -111,6 +114,15 @@ export default function FarmProfileSection({
           {t("Example values")}
         </button>
       </div>
+      <div className="farm-step-scene" data-step={step} aria-hidden="true">
+        <div className="farm-step-camera">
+          <div className="farm-step-sky" />
+          <div className="farm-step-surface">
+            <img src={asset("fields.webp")} alt="" />
+          </div>
+          <div className="farm-step-soil" />
+        </div>
+      </div>
       <nav className="form-steps" aria-label={t("Estimate steps")}>
         {[
           [MapPin, "The field"],
@@ -129,6 +141,9 @@ export default function FarmProfileSection({
           </button>
         ))}
       </nav>
+      <div className="estimate-progress" aria-hidden="true">
+        <span style={{ "--estimate-progress": (step + 1) / 3 }} />
+      </div>
       <form
         {...validation}
         onSubmit={(event) => {
@@ -137,7 +152,7 @@ export default function FarmProfileSection({
           else onGeneratePlan();
         }}
       >
-        <div key={step} className="grid-2 profile-step-fields">
+        <div key={step} className="grid-2 profile-step-fields" data-step-direction={stepDirection}>
           {step === 0 && (
             <>
               <label className="form-group">

@@ -57,7 +57,9 @@ export default function DistrictWeather({ state, district, compact = false }) {
         <p className="field-weather-location"><MapPin size={15} aria-hidden="true" />{place} · {name(state)}</p>
         {weather ? (
           <div className="field-weather-current">
-            <Icon size={35} aria-hidden="true" />
+            <span key={`${state}/${district}/${condition}`} className="weather-scene" data-weather={condition} aria-hidden="true">
+              <Icon className="weather-icon-motion" data-weather={condition} size={35} />
+            </span>
             <div><strong>{show(weather.temperature, "°C")}</strong><span>{t(condition)}</span></div>
           </div>
         ) : <p role="status">{t(loading ? "Loading district weather…" : "Weather is temporarily unavailable.")}</p>}
@@ -91,7 +93,9 @@ export default function DistrictWeather({ state, district, compact = false }) {
       {weather ? (
         <div className="district-weather-grid" aria-live="polite">
           <article className="district-weather-now">
-            <Icon size={28} aria-hidden="true" />
+            <span key={`${state}/${district}/${condition}`} className="weather-scene" data-weather={condition} aria-hidden="true">
+              <Icon className="weather-icon-motion" data-weather={condition} size={28} />
+            </span>
             <div>
               <h3>{t("Now")} · {t(condition)}</h3>
               <strong>{show(weather.temperature, "°C")}</strong>

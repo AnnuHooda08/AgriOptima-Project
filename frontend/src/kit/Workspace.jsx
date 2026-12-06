@@ -1,3 +1,7 @@
+import MandiTicker from "../components/MandiTicker";
+import useMandiFeed from "../components/useMandiFeed";
+import "../components/mandi-board.css";
+import LiveMandiPrices from "../components/LiveMandiPrices";
 import React, { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowUpRight, Bookmark, ChevronDown, Info, Sprout, TrendingUp, Store, Wheat } from "lucide-react";
 import FieldEstimateForm from "../components/FieldEstimateForm";
@@ -72,6 +76,7 @@ export default function Workspace({ slug }) {
   const { t } = useLanguage();
   const { label, theme, icon: Icon, photo, credit, description, instructions, reading } = tools[slug];
   const market = theme === "mandi";
+  const mandiFeed = useMandiFeed(market);
   const kind = market ? "market" : theme === "loss" ? "loss" : null;
   const [view, setView] = useState(() => readView(slug));
   const [saveStatus, setSaveStatus] = useState("");
@@ -118,6 +123,7 @@ export default function Workspace({ slug }) {
 
   return (
     <PageFrame currentTool={slug} theme={theme} pageGuide={showingResult ? tools[slug].reading : tools[slug].instructions}>
+      {market && <MandiTicker feed={mandiFeed} />}
       {showingResult ? (
         <section className="workspace-result section" aria-labelledby="workspace-title">
           <button type="button" className="workspace-back" onClick={() => changeView(false, data)}>
@@ -154,7 +160,7 @@ export default function Workspace({ slug }) {
             <div className="workspace-hero-copy">
               <span className="workspace-hero-icon"><Icon size={24} aria-hidden="true" /></span>
               <h1 id="workspace-title" ref={heading} tabIndex={-1}>{t(label)}</h1>
-              <p className="workspace-description">{t(description)}</p>
+              <p className="workspace-description">{t(market ? "See the latest reported mandi prices and monthly crop price estimates." : description)}</p>
             </div>
             <figure className="workspace-photo">
               <img src={photo} alt="" width="900" height="550" />
@@ -166,6 +172,7 @@ export default function Workspace({ slug }) {
             </figure>
           </section>
           <section id="workspace" className="workspace-content" aria-label={t("What to enter")}>
+            {market && <LiveMandiPrices feed={mandiFeed} />}
             {kind ? (
               <div className="estimate-layout estimate-layout-short">
                 <div className="tool-application estimate-form">
