@@ -275,3 +275,24 @@
 }
 @keyframes harvest-bar-open { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes harvest-portion-settle { from { translate: 0 9px; } to { translate: 0 0; } }
+
+
+.crop-photo-with-seedlings { min-width: 0; }
+.crop-photo-with-seedlings:not(:has(figure)) { display: none; }
+.crop-seedling-row { display: flex; justify-content: space-between; align-items: end; gap: 2px; color: #496a38; padding: 6px 8px 2px; border-bottom: 2px solid #a2ae83; }
+.crop-seedling-row svg { flex: 0 1 18px; transform-origin: bottom; }
+
+.rainfall-weather-icon { position: relative; display: grid; place-items: start center; height: 28px; width: 36px; }
+.rainfall-shower, .rainfall-sunflash { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .crop-seedling-row svg { animation: seedling-rise .42s calc(.12s + var(--sprout-index) * .055s) ease-out backwards; }
+  .workspace-result .seasonal-options li { animation: crop-option-settle .33s calc(var(--crop-order) * .075s) ease-out backwards; }
+  .rainfall-shower, .rainfall-sunflash { display: block; position: absolute; inset: 0; pointer-events: none; }
+  .rainfall-shower i { position: absolute; top: 12px; width: 2px; height: 6px; border-radius: 50%; background: #347c95; opacity: 0; animation: rain-picker-fall .42s calc(var(--drop) * .045s) ease-in; }
+  .rainfall-sunflash { background: radial-gradient(circle, #ffe2a5 0, transparent 68%); opacity: 0; animation: rain-picker-sun .65s ease-out; }
+}
+@keyframes seedling-rise { from { transform: scaleY(.1); opacity: 0; } to { transform: scaleY(1); opacity: 1; } }
+@keyframes crop-option-settle { from { translate: 0 8px; } to { translate: 0 0; } }
+@keyframes rain-picker-fall { 0% { translate: 3px 0; opacity: 0; } 24% { opacity: 1; } 100% { translate: -4px 15px; opacity: 0; } }
+@keyframes rain-picker-sun { 35% { scale: 1.4; opacity: .85; } 100% { scale: 1.8; opacity: 0; } }

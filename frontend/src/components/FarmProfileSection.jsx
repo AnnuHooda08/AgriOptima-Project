@@ -9,8 +9,21 @@ import {
   MapPin,
   FlaskConical,
   CloudSun,
+  Sun,
+  CloudDrizzle,
+  CloudRain,
+  CloudRainWind,
+  CloudLightning,
   RotateCcw,
 } from "lucide-react";
+const rainfallLevels = [
+  ["Very low", 75, Sun],
+  ["Low", 250, CloudDrizzle],
+  ["Medium", 500, CloudRain],
+  ["High", 800, CloudRainWind],
+  ["Very high", 1200, CloudLightning],
+];
+
 export const DISTRICTS = {
   Haryana: [
     "AMBALA",
@@ -73,6 +86,7 @@ export default function FarmProfileSection({
   const { t, name } = useLanguage();
   const validation = useLocalizedValidation();
   const [step, setStep] = useState(0);
+  const [rainScene, setRainScene] = useState(null);
   const [stepDirection, setStepDirection] = useState("forward");
   const heading = useRef(null);
 
@@ -100,7 +114,6 @@ export default function FarmProfileSection({
         : [
             ["temperature", "Temperature", "°C", -10, 60],
             ["humidity", "Relative humidity", "%", 0, 100],
-            ["rainfall", "Rainfall", "mm", 0, 2000],
           ];
   return (
     <section className="card profile-editor">
@@ -235,6 +248,38 @@ export default function FarmProfileSection({
               />
             </label>
           ))}
+          {step === 2 && (
+            <fieldset className="rainfall-levels">
+              <legend>{t("Seasonal rainfall")}</legend>
+              <p>{t("Choose a rough estimate for the whole growing season.")}</p>
+              <div className="rainfall-level-options">
+                {rainfallLevels.map(([label, amount, Icon], index) => (
+                  <button key={label} type="button" aria-pressed={profile.rainfall === amount}
+                    onClick={() => {
+                      change("rainfall", amount);
+                      setRainScene(previous => ({ amount, play: (previous?.play ?? 0) + 1 }));
+                    }}>
+                    <span className="rainfall-weather-icon" aria-hidden="true">
+                      <Icon size={23} />
+                      {rainScene?.amount === amount && profile.rainfall === amount && (
+                        <span key={rainScene.play} className={index ? "rainfall-shower" : "rainfall-sunflash"}>
+                          {Array.from({ length: index * 2 }, (_, drop) => <i key={drop} style={{ "--drop": drop, left: 3 + (drop * 11) % 30 }} />)}
+                        </span>
+                      )}
+                    </span>
+                    {t(label)}
+                  </button>
+                ))}
+              </div>
+              <details open={rainfallLevels.every(([, amount]) => profile.rainfall !== amount) || undefined}>
+                <summary>{t("Use an exact rainfall amount (mm)")}</summary>
+                <input className="form-control" type="number" required min="0" max="2000" step="any"
+                  aria-label={t("Rainfall")} value={profile.rainfall}
+                  onChange={event => change("rainfall", event.target.value === "" ? "" : Number(event.target.value))}
+                  onInvalid={event => { event.currentTarget.closest("details").open = true; }} />
+              </details>
+            </fieldset>
+          )}
           {step === 2 && (
             <label className="form-group">
               <span className="form-label">

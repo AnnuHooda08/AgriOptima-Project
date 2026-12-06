@@ -14,7 +14,7 @@ export default function SeasonalCropOptions({ selectedPlan, alternativePlans }) 
       <p>{t("Crops are listed in suitability order for the same field. The bars show the estimated harvest per hectare.")}</p>
       <ul>
         {plans.map((plan, index) => (
-          <li key={plan.crop} className={index === 0 ? "seasonal-option-primary" : ""}>
+          <li key={plan.crop} style={{ "--crop-order": Math.min(index, 5) }} className={index === 0 ? "seasonal-option-primary" : ""}>
             <div>
               <strong>#{index + 1} · {name(plan.crop)}</strong>
               {index === 0 && <span className="badge badge-success">{t("Recommended crop")}</span>}

@@ -534,3 +534,37 @@ html:is(:lang(hi), :lang(pa)) .workspace-page .tool-application { font-family: i
 @media (max-width: 620px) {
   .live-mandi-table td[data-label]::before { content: attr(data-label); display: block; margin-bottom: 4px; color: #64705f; font-size: .73rem; font-weight: 500; }
 }
+
+.rainfall-levels {
+  grid-column: 1 / -1;
+  min-width: 0;
+  padding: 14px;
+  margin: 12px 0;
+  border: 1px solid #d3e0d6;
+  border-radius: 14px;
+  background: #f0f6f1;
+}
+.rainfall-levels legend { padding-inline: 5px; color: #294d3c; font-weight: 700; }
+.rainfall-levels p { margin: 0 0 10px; font-size: .9rem; }
+.rainfall-level-options { display: grid; grid-template-columns: repeat(auto-fit,minmax(87px,1fr)); gap: 8px; }
+.rainfall-level-options button {
+  display: grid;
+  place-items: center;
+  gap: 6px;
+  padding: 9px 5px;
+  min-height: 65px;
+  background: #fcfdf8;
+  color: #35574b;
+  border: 1px solid #ccdad1;
+  border-radius: 10px;
+  font: inherit;
+  font-size: .85rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+.rainfall-level-options button:first-child svg { color: #a5622e; }
+.rainfall-level-options button:hover { border-color: #4c8172; }
+.rainfall-level-options button[aria-pressed="true"] { background: #d9ece1; border-color: #548170; box-shadow: inset 0 0 0 1px #548170; }
+.rainfall-levels details { margin-top: 12px; font-size: .85rem; }
+.rainfall-levels summary { cursor: pointer; }
+.rainfall-levels input { margin-top: 8px; max-width: 14rem; }

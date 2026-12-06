@@ -1,6 +1,7 @@
 import { useLanguage } from "../i18n";
 import ListenButton from "./ListenButton";
 import DownloadResultReport from "./DownloadResultReport";
+import { Sprout } from "lucide-react";
 import CropPhoto from "./CropPhoto";
 import RainfallWhatIf from "./RainfallWhatIf";
 import SeasonalCropOptions from "./SeasonalCropOptions";
@@ -83,7 +84,14 @@ export default function CropRecommendationsSection({
               : "This suggestion uses the soil and weather details you entered."),
           ].join(" ")} />
         </div>
-        <CropPhoto key={primaryCrop} crop={primaryCrop} />
+        <div className="crop-photo-with-seedlings" key={primaryCrop}>
+          <CropPhoto crop={primaryCrop} />
+          <div className="crop-seedling-row" aria-hidden="true">
+            {Array.from({ length: 9 }, (_, index) => (
+              <Sprout key={index} size={18} style={{ "--sprout-index": index }} />
+            ))}
+          </div>
+        </div>
       </div>
 
       {primaryCrop && (

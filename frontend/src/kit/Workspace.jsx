@@ -129,7 +129,7 @@ export default function Workspace({ slug }) {
           <button type="button" className="workspace-back" onClick={() => changeView(false, data)}>
             <ArrowLeft size={17} aria-hidden="true" />{t("Edit inputs")}
           </button>
-          <h1 id="workspace-title" ref={heading} tabIndex={-1}>{t("{{tool}} results", { tool: t(label) })}</h1>
+          <h1 id="workspace-title" ref={heading} tabIndex={-1}>{market ? t("Next-month mandi price forecast") : t("{{tool}} results", { tool: t(label) })}</h1>
           {data ? (
             <div className="tool-application result-surface">
               {kind ? (
@@ -178,7 +178,7 @@ export default function Workspace({ slug }) {
                 <div className="tool-application estimate-form">
                   <div className="estimate-heading">
                     <span className="estimate-heading-icon"><Icon size={21} aria-hidden="true" /></span>
-                    <h2>{t(market ? "Crop and market region" : "Crop and state")}</h2>
+                    <h2>{t(market ? "Next-month mandi price forecast" : "Crop and state")}</h2>
                   </div>
                   <p className="workspace-instructions">{t(instructions)}</p>
                   <PredictionSection kind={kind} initialResult={data} onResult={result => changeView(true, result)} />

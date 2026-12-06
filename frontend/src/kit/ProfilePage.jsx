@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { ArrowRight, Bookmark, History, LogOut, MapPin, Pencil, Search, Sprout, Store, TrendingUp, UserRound, Wheat, X } from "lucide-react";
 import { accountRequest, announceSessionChange, useAccount } from "../auth";
+import SoilCardImport from "../components/SoilCardImport";
 import { DISTRICTS } from "../components/FarmProfileSection";
 import { deleteRecentResult, readFarmProfile, readField, readRecentResults, writeFarmProfile } from "../farmStorage";
 import { useLanguage, useLocalizedValidation } from "../i18n";
@@ -314,6 +315,7 @@ export default function ProfilePage() {
       <div id="profile-editor" hidden={!editing}>
         {editing && <ProfileDetails onSaved={refreshProfile} />}
       </div>
+      <SoilCardImport onSaved={() => { setField(readField()); setEditing(false); }} />
       <ResultHistory />
     </PageFrame>
   );

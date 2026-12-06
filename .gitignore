@@ -25,6 +25,7 @@ frontend/dist/
 
 # Local submission documents and study material
 *.pdf
+!frontend/public/soil-cards/*.pdf
 *.docx
 *.ppt
 *.pptx
