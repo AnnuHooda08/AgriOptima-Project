@@ -33,6 +33,19 @@ export function readSoilCard(text) {
     const entries = [...new Set(lines.map(line => line.match(pattern)?.[1]?.trim()).filter(Boolean))];
     return entries.length === 1 ? entries[0] : "";
   };
+  if (field("Demo scenario") === "AgriOptima") {
+    const demoReadings = [
+      ["temperature", "Demo temperature", -10, 60],
+      ["humidity", "Demo humidity", 0, 100],
+      ["rainfall", "Demo rainfall", 0, 2000],
+    ];
+    for (const [key, label, min, max] of demoReadings) {
+      const raw = field(label);
+      if (!/^-?\d+(?:\.\d+)?$/.test(raw)) continue;
+      const value = Number(raw);
+      if (value >= min && value <= max) values[key] = value;
+    }
+  }
   const area = field("Cultivated area|Field area").match(/^(\d+(?:\.\d+)?)\s*(?:ha|hectares?)$/i);
   const season = field("Growing season|Season").toLowerCase();
   return {

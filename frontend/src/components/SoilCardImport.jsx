@@ -1,5 +1,5 @@
 import React, { useRef, useState } from "react";
-import { Download, FileUp, Sprout } from "lucide-react";
+import { ChevronDown, Download, FileText, FileUp } from "lucide-react";
 import { useLanguage } from "../i18n";
 import { readField, writeField } from "../farmStorage";
 import { publicAsset } from "../kit/paths";
@@ -9,9 +9,12 @@ import { readSoilCard } from "./soilCardReadings.mjs";
 
 const labels = {
   N: "Nitrogen (N)", P: "Phosphorus (P)", K: "Potassium (K)", ph: "Soil pH",
+  temperature: "Demo temperature", humidity: "Demo humidity", rainfall: "Demo rainfall",
   location: "Field location", season: "Growing season", area_ha: "Cultivated area",
 };
 const samples = ["Ambala", "Karnal", "Ludhiana", "Bathinda"];
+const demoSamples = ["Hisar", "Sirsa", "Bhiwani"];
+const units = { N: "kg/ha", P: "kg/ha", K: "kg/ha", area_ha: "ha", temperature: "°C", humidity: "%", rainfall: "mm" };
 const maxSize = 10 * 1024 * 1024;
 
 export default function SoilCardImport({ onSaved }) {
@@ -74,21 +77,24 @@ export default function SoilCardImport({ onSaved }) {
   function display(key, value) {
     if (key === "location") return `${name(value.district, value.district.toLowerCase().replace(/\b\w/g, letter => letter.toUpperCase()))}, ${name(value.state)}`;
     if (key === "season") return name(value);
-    return `${format.format(value)}${key === "ph" ? "" : key === "area_ha" ? " ha" : " kg/ha"}`;
+    return [format.format(value), units[key]].filter(Boolean).join(" ");
   }
 
   return (
     <section className="soil-card-import" aria-labelledby="soil-card-title">
       <div className="soil-card-import-heading">
-        <span className="soil-card-icon"><Sprout size={24} aria-hidden="true" /></span>
+        <span className="soil-card-icon"><FileText size={25} aria-hidden="true" /></span>
         <div>
           <h2 id="soil-card-title">{t("Upload a Soil Health Card")}</h2>
           <p>{t("Prefill soil and field readings for Crop Suitability and Crop Yield.")}</p>
         </div>
       </div>
       <label className="soil-card-picker">
-        <span><FileUp size={21} aria-hidden="true" />{t("Choose soil card")}</span>
-        <small>{t("PDF or photo · up to 10 MB · read on this device")}</small>
+        <span className="soil-card-picker-symbol"><FileUp size={26} aria-hidden="true" /></span>
+        <span className="soil-card-picker-copy">
+          <strong>{t("Choose soil card")}</strong>
+          <small>{t("PDF or photo · up to 10 MB · read on this device")}</small>
+        </span>
         <input type="file" accept=".pdf,.jpg,.jpeg,.png,.webp,application/pdf,image/jpeg,image/png,image/webp"
           aria-label={t("Choose soil card")} onChange={event => {
             const file = event.target.files?.[0];
@@ -105,6 +111,7 @@ export default function SoilCardImport({ onSaved }) {
             <>
               <h3>{t("Review extracted readings")}</h3>
               <p>{t("Check these against the card and uncheck any reading you want to leave out.")}</p>
+              {"rainfall" in preview.values && <p>{t("Demo weather values are fictional assumptions for reproducing this example.")}</p>}
               <div className="soil-card-readings">
                 {Object.entries(preview.values).map(([key, value]) => (
                   <label key={key}>
@@ -127,13 +134,23 @@ export default function SoilCardImport({ onSaved }) {
         </div>
       )}
       <details className="soil-card-samples">
-        <summary>{t("Download sample soil cards")}</summary>
+        <summary>
+          <Download size={19} aria-hidden="true" />
+          <span>{t("Download sample soil cards")}</span>
+          <ChevronDown size={17} className="soil-card-chevron" aria-hidden="true" />
+        </summary>
         <p>{t("Fictional examples for testing the upload.")}</p>
-        <div>{samples.map(sample => (
-          <a key={sample} href={publicAsset(`soil-cards/${sample.toLowerCase()}.pdf`)} download>
-            <Download size={15} aria-hidden="true" />{name(sample)} · PDF
-          </a>
-        ))}</div>
+        <ul className="soil-card-sample-list">
+          {[...samples.map(city => [city, false]), ...demoSamples.map(city => [city, true])].map(([city, demo]) => (
+            <li key={city}>
+              <a href={publicAsset(`soil-cards/${demo ? "demo-" : ""}${city.toLowerCase()}.pdf`)} download>
+                <FileText size={17} aria-hidden="true" />
+                <span><strong>{name(city)}</strong><small>{demo ? `${t("Demo")} PDF` : "PDF"}</small></span>
+                <Download size={15} aria-hidden="true" />
+              </a>
+            </li>
+          ))}
+        </ul>
       </details>
     </section>
   );

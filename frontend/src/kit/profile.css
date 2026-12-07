@@ -256,31 +256,87 @@
 .profile-account-actions > a { min-height: 44px; display: inline-flex; align-items: center; }
 .profile-history-heading { column-gap: 20px; }
 
-.soil-card-import {
-  width: min(calc(100% - 32px), 1160px);
-  margin: 24px auto;
-  padding: clamp(18px, 4vw, 32px);
-  border: 1px solid #d8e0d0;
-  border-radius: 20px;
-  background: linear-gradient(145deg, #edf3e6, #fffdf7 75%);
-  color: #253e30;
+.farm-profile-page {
+  --profile-paper: #fffdf7;
+  --profile-border: #dce1d3;
+  --profile-ink: #243c30;
+  --profile-muted: #54665a;
 }
-.soil-card-import-heading { display: flex; align-items: flex-start; gap: 13px; }
-.soil-card-import h2 { margin: 0; font-size: clamp(1.35rem, 3vw, 1.8rem); }
-.soil-card-import p { margin: 6px 0 12px; line-height: 1.5; }
-.soil-card-icon { flex: none; padding: 10px; border-radius: 12px; background: #d9e8d4; color: #325843; display: grid; }
-.soil-card-picker { position: relative; display: grid; justify-items: center; text-align: center; padding: 20px 14px; gap: 6px; border: 1px dashed #86a185; background: #fbfdf7; border-radius: 13px; cursor: pointer; }
-.soil-card-picker:hover, .soil-card-picker:focus-within { outline: 2px solid #5f896b; outline-offset: 2px; }
-.soil-card-picker span { display: flex; align-items: center; gap: 8px; font-weight: 700; }
+html:lang(en) .farm-profile-page main { font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif; }
+.farm-profile-page main :is(h1,h2,h3) { letter-spacing: normal; line-height: 1.18; }
+html:lang(en) .farm-profile-page main :is(.profile-hero h1, .profile-summary h2, .profile-account h2, .soil-card-import h2, .profile-history h2, .farm-profile-details h2) {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+}
+.farm-profile-page .profile-hero { min-height: clamp(185px,24vw,280px); border-color: #355140; }
+.farm-profile-page .profile-hero h1 { font-size: clamp(2.1rem,5vw,3.65rem); overflow-wrap: anywhere; }
+.farm-profile-page .profile-hero::after { background: linear-gradient(90deg,#112b23ee,#173326ad 55%,#26352944); }
+.farm-profile-page .profile-avatar { background: #f2e5c62b; border-color: #e9e0c384; }
+.farm-profile-page .profile-overview { align-items: stretch; }
+.farm-profile-page .profile-overview > * { align-self: stretch; }
+.farm-profile-page main :is(.profile-summary,.profile-account,.profile-history,.farm-profile-details,.soil-card-import) {
+  border: 1px solid var(--profile-border);
+  border-radius: 20px;
+  background: var(--profile-paper);
+  box-shadow: 0 9px 25px #223f2e09;
+  padding: clamp(18px,3vw,30px);
+  min-width: 0;
+}
+.farm-profile-page main .profile-account { background: #edf2e8; }
+.farm-profile-page main :is(.profile-summary,.profile-account,.soil-card-import,.profile-history,.farm-profile-details) h2 {
+  font-size: clamp(1.4rem,2.6vw,1.95rem);
+  color: var(--profile-ink);
+}
+.farm-profile-page .profile-data-grid { gap: 8px; margin-block: 18px 14px; }
+.farm-profile-page .profile-data-grid > div { background: #f0f4eb; border: 1px solid #e3e9dc; }
+.farm-profile-page .profile-data-grid dd { font-weight: 650; }
+.farm-profile-page .profile-field-note { max-width: 64ch; font-size: .9rem; line-height: 1.6; }
+.profile-account .profile-account-name { color: var(--profile-ink); font-weight: 700; overflow-wrap: anywhere; }
+.farm-profile-page .profile-account .profile-account-email { font-size: .92rem; font-weight: 500; line-height: 1.45; }
+.farm-profile-page .profile-edit-button { min-height: 44px; }
+.farm-profile-page .profile-history .form-control { border-color: var(--profile-border); background: #fbfcf7; }
+.farm-profile-page #result-history { scroll-margin-top: 95px; }
+
+.soil-card-import { margin: 22px 0; }
+.soil-card-import-heading { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 15px; }
+.soil-card-import h2 { margin: 0; }
+.soil-card-import p { margin: 7px 0 11px; line-height: 1.55; color: var(--profile-muted); }
+.soil-card-icon { flex: none; padding: 11px; border-radius: 12px; background: #e9efdd; color: #355941; display: grid; }
+.soil-card-picker {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px clamp(12px,3vw,22px);
+  min-height: 88px;
+  border: 1px dashed #829e86;
+  background: #f0f5eb;
+  border-radius: 14px;
+  cursor: pointer;
+}
+.soil-card-picker:hover { background: #e7efe2; border-color: #43654b; }
+.soil-card-picker:focus-within { outline: 2px solid #41644a; outline-offset: 3px; }
+.soil-card-picker-symbol { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 11px; background: #315640; color: #f8f8ed; }
+.soil-card-picker-copy { min-width: 0; display: grid; gap: 3px; }
+.soil-card-picker-copy strong { color: #284d37; font-size: 1rem; }
+.soil-card-picker-copy small { color: var(--profile-muted); font-size: .8rem; line-height: 1.45; }
 .soil-card-picker input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
-.soil-card-file { overflow-wrap: anywhere; font-size: .85rem; }
-.soil-card-preview { margin-top: 16px; padding: 16px; border-radius: 13px; background: #f4f7ed; }
-.soil-card-preview h3 { margin: 0; }
-.soil-card-readings { display: grid; grid-template-columns: repeat(auto-fit, minmax(136px, 1fr)); gap: 8px; margin-block: 12px; }
+.soil-card-file { overflow-wrap: anywhere; font-size: .87rem; }
+.soil-card-preview { margin-top: 16px; padding: clamp(12px,2.5vw,20px); border-radius: 13px; background: #f4f7ed; }
+.soil-card-preview h3 { margin: 0; font-size: 1.15rem; }
+.soil-card-readings { display: grid; grid-template-columns: repeat(auto-fit,minmax(132px,1fr)); gap: 8px; margin-block: 12px; }
 .soil-card-readings label { display: flex; gap: 8px; align-items: start; background: #fffdf8; border: 1px solid #d8e3d2; border-radius: 9px; padding: 10px; }
 .soil-card-readings input { accent-color: #386449; }
 .soil-card-readings strong { display: block; overflow-wrap: anywhere; }
-.soil-card-samples { margin-top: 16px; }
-.soil-card-samples summary { font-weight: 650; cursor: pointer; }
-.soil-card-samples div { display: flex; gap: 8px; flex-wrap: wrap; }
-.soil-card-samples a { display: inline-flex; align-items: center; gap: 6px; padding: 7px 10px; border-radius: 8px; background: #eaf1e5; color: #325843; }
+.soil-card-samples { margin-top: 16px; border-top: 1px solid var(--profile-border); padding-top: 11px; }
+.soil-card-samples summary { display: flex; align-items: center; gap: 9px; min-height: 44px; font-weight: 650; cursor: pointer; color: #315640; list-style: none; }
+.soil-card-samples summary::-webkit-details-marker { display: none; }
+.soil-card-chevron { margin-inline-start: auto; flex: none; }
+.soil-card-samples[open] .soil-card-chevron { transform: rotate(180deg); }
+.soil-card-sample-list { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit,minmax(155px,1fr)); gap: 8px; }
+.soil-card-sample-list a { display: flex; align-items: center; gap: 8px; padding: 9px; border: 1px solid #dbe4d5; border-radius: 9px; min-height: 52px; background: #f5f7ee; color: #315640; text-decoration: none; }
+.soil-card-sample-list a:hover { border-color: #86a185; background: #eaf0e3; }
+.soil-card-sample-list a svg { flex: none; }
+.soil-card-sample-list a svg:last-child { margin-inline-start: auto; }
+.soil-card-sample-list strong, .soil-card-sample-list small { display: block; line-height: 1.3; }
+.soil-card-sample-list small { color: var(--profile-muted); font-size: .72rem; }

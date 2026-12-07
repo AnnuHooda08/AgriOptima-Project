@@ -251,7 +251,7 @@ export default function ProfilePage() {
   }
 
   return (
-    <PageFrame currentPage="profile">
+    <PageFrame currentPage="profile" pageClass="farm-profile-page">
       <header className="profile-hero">
         <img src={publicAsset("images/punjab-haryana-sunrise.webp")} alt="" width="1800" height="600" />
         <div className="profile-hero-content">
@@ -283,7 +283,7 @@ export default function ProfilePage() {
             <div><dt>{t("Growing season")}</dt><dd>{name(season)}</dd></div>
             <div><dt>{t("Cultivated area")}</dt><dd>{area_ha === "" ? "—" : `${area_ha} ${t("hectares")}`}</dd></div>
           </dl>
-          <p>{t("Use the same field details across Crop Suitability and Crop Yield. Changes will be used for your next estimate.")}</p>
+          <p className="profile-field-note">{t("Use the same field details across Crop Suitability and Crop Yield. Changes will be used for your next estimate.")}</p>
           {savedMessage && <p className="profile-success" role="status">{t("Profile saved.")}</p>}
         </section>
 
@@ -291,7 +291,7 @@ export default function ProfilePage() {
           <h2><UserRound size={20} aria-hidden="true" />{t("Account")}</h2>
           {account ? (
             <>
-              {account.full_name && <p className="profile-account-email">{account.full_name}</p>}
+              {account.full_name && <p className="profile-account-name">{account.full_name}</p>}
               <p className="profile-account-email">{account.email}</p>
               {account.district && account.state && <p>{account.district}, {account.state}</p>}
               <button type="button" className="profile-edit-button" disabled={signOutStatus === "Please wait…"} onClick={signOut}>

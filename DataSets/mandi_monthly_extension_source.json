@@ -1,0 +1,30 @@
+{
+  "dataset": "https://huggingface.co/datasets/DHIVAKARNAIDUSUNKARI/mandi-india-daily-prices-2001-2026",
+  "revision": "62ad5b49bc00c60b6303ddf3d74ea0718addb59b",
+  "original_provider": "AGMARKNET",
+  "start": "2024-03-01",
+  "end": "2026-03-31",
+  "preparation": "Retain positive modal prices, normalize spelling to archive labels, deduplicate date/commodity/state/modal price, and take the monthly median. National aggregate deduplicates at national level. Exclude incomplete April 2026.",
+  "shards": [
+    {
+      "file": "2024.parquet",
+      "source_rows": 5527169,
+      "valid_reports": 4849876,
+      "haryana_punjab_reports": 477064
+    },
+    {
+      "file": "2025.parquet",
+      "source_rows": 5827604,
+      "valid_reports": 5827604,
+      "haryana_punjab_reports": 498182
+    },
+    {
+      "file": "2026.parquet",
+      "source_rows": 582310,
+      "valid_reports": 465007,
+      "haryana_punjab_reports": 37034
+    }
+  ],
+  "new_monthly_rows": 48976,
+  "new_haryana_punjab_monthly_rows": 3963
+}

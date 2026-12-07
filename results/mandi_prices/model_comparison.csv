@@ -1,2 +1,2 @@
-test_rows,training_rows,forest_mae,previous_month_mae,cutoff
-69641,277271,822.1338518451724,683.4942973966486,2019-12-01 00:00:00
+method,change_weight,training_rows,test_rows,haryana_punjab_test_rows,forecast_mae,baseline_mae,haryana_punjab_mae,haryana_punjab_baseline_mae,haryana_punjab_pooled_mae,crop_wins,crop_ties,crop_losses
+Boosted trees,1.0,446491,48252,3924,1392.6146882997477,1510.0478382819676,774.7798528359808,878.9928032619775,775.6742342253492,89,8,26
